@@ -39,8 +39,8 @@ body { font: 1rem/1.55 system-ui, sans-serif; }
 }
 .cover-art figcaption { position: static; color: inherit; background: #0a0904; border-top: 1px solid #77715e; }
 .art-tag { color: inherit; background: #0a0904; padding: .5rem .7rem; }
-.cover-bottom { grid-template-columns: 1fr 1fr 1fr; align-items: start; }
-.cover-motto { text-align: right; }
+.cover-bottom { grid-template-columns: 1fr auto; align-items: start; }
+.cover-warning { text-align: right; }
 .section-tab { font-weight: 650; margin-bottom: .7rem; }
 .manifesto h2,.register-heading h2,.section-header h2,.receipt h2,
 .method-title h2,.lost-copy h2,.award-copy h2,.sources-page h1 {
@@ -58,11 +58,30 @@ body { font: 1rem/1.55 system-ui, sans-serif; }
 .census span,.ledger-head,.filter,.search-field span { font-size: .82rem; }
 .record-name { font: 600 1.05rem/1.25 system-ui,sans-serif; }
 .record-spec,.receipt-data dd { font-family: ui-monospace,monospace; font-variant-numeric: tabular-nums; }
-.receipt { transform: none; box-shadow: 5px 5px 0 var(--ink); }
+.receipt { box-shadow: none; border: 1px solid var(--ink); }
 .receipt-qualifier { margin: 0 0 .9rem; font-size: .85rem; }
 .myth-plate figcaption strong { font: 400 clamp(1.25rem,2.5vw,1.7rem)/1.18 Georgia,serif; }
 .myth-plate figcaption span { text-transform: none; letter-spacing: normal; font-size: .82rem; }
-.galt-insert { grid-column: 1/-1; }
+.myth-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-auto-rows: auto;
+  align-items: stretch;
+  gap: 1.25rem;
+}
+.myth-grid > .myth-plate {
+  grid-column: auto;
+  grid-row: auto;
+  margin: 0;
+  min-width: 0;
+  box-shadow: none;
+}
+.myth-grid > .galt-insert { grid-column: 1/-1; }
+@media (max-width:66rem) {
+  .myth-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:40rem) {
+  .myth-grid { grid-template-columns: minmax(0,1fr); }
+}
 .galt-insert img { aspect-ratio: 16/9; object-fit: contain; background: #020508; max-height: 36rem; }
 .footer-creed { font: 1.04rem/1.45 Georgia,serif; margin-top: .7rem; text-align: left; }
 @media (max-width:52rem) {
@@ -73,7 +92,7 @@ body { font: 1rem/1.55 system-ui, sans-serif; }
   .cover-copy { padding: 1.55rem 1rem 1.2rem; }
   .cover-copy h1 { max-width: 18ch; font-size: clamp(2rem,8.5vw,3.4rem); }
   .cover-art > .hero-raster { height: auto; max-height: 64svh; }
-  .cover-motto { text-align: left; }
+  .cover-warning { text-align: left; }
   .record summary { grid-template-columns: 2rem 2.3rem minmax(0,1fr) 1.25rem; }
   .record-detail,.receipt-data,.method-grid { min-width: 0; }
 }
