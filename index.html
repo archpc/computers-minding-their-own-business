@@ -2,21 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The Institute for Involuntary Computing Research: an institutional register of computers, relics, missing assets, and computational mythology.">
-<meta name="theme-color" content="#d7e544">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="An institutional register of 13 computers, relics, missing assets, and the work assigned to them.">
+<meta name="theme-color" content="#e9e4d7">
 <title>Computers That Were Minding Their Own Business</title>
 <link rel="icon" href="data:,">
-<link rel="preload" href="assets/raster/sisyphus-xserve.webp" as="image" type="image/webp">
-<link rel="preload" href="assets/fonts/gfs-didot.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="site.css">
+<link rel="preload" href="assets/evidence/honk.webp" as="image" type="image/webp">
+<link rel="preload" href="assets/fonts/courier-prime.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="redesign.css">
 <script>
 try { const t=localStorage.getItem("iicr-theme"); if(t==="light"||t==="dark") document.documentElement.dataset.theme=t; } catch(_) {}
 </script>
+<script src="register-data.js" defer></script>
+<script src="register.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#register">Skip to the hardware register</a>
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="svg-sprite">
   <defs>
     <symbol id="motif-honk" viewBox="0 0 64 64"><path d="M4 23c8-12 48-12 56 0M11 23c7-7 35-7 42 0M18 29c6-4 22-4 28 0"/><path d="M32 29v9m-6 0 6 8 6-8M25 52h14M20 57h24"/><path d="m30 38-5 10h7l-3 8 11-13h-7l4-5"/></symbol>
     <symbol id="motif-macmini" viewBox="0 0 64 64"><path d="M8 43 30 12l5 8-22 31zM14 36l8 8M22 25l8 8"/><path d="M34 34h22v18H34zM40 34v-5h10v5M40 42h10M44 47h2"/><path d="m31 13 5-7 5 7-5 5z"/></symbol>
@@ -31,139 +34,153 @@ try { const t=localStorage.getItem("iicr-theme"); if(t==="light"||t==="dark") do
     <symbol id="motif-aobi" viewBox="0 0 64 64"><path d="m8 21 24-12 24 12v32L32 63 8 53zM8 21l24 12 24-12M32 33v30M19 15l25 13"/><path d="M24 42h16M28 48h8M26 9l23 12"/><path d="M47 7h12v12H47z" stroke-dasharray="3 3"/></symbol>
     <symbol id="motif-dell" viewBox="0 0 64 64"><path d="M10 56h44M16 56V40h32v16M22 40V24h20v16M27 24V10h10v14M22 10h20"/><path d="M32 17v6M28 27h8M28 33h8M20 56l-5 5m34-5 5 5"/><path d="M32 4c-4 4-4 8 0 10 4-2 4-6 0-10z"/></symbol>
     <symbol id="motif-xeon" viewBox="0 0 64 64"><rect x="17" y="17" width="30" height="30"/><path d="M23 23h18v18H23zM21 17V9m8 8V9m8 8V9m8 8V9M21 55v-8m8 8v-8m8 8v-8m8 8v-8M17 23H9m8 8H9m8 8H9m8 8H9m46-30h8m-8 8h8m-8 8h8m-8 8h8"/><path d="M5 59c8-5 14-5 21 0 7-5 13-5 20 0 6-4 11-4 14-1"/><path d="M27 37h10M32 30v12"/></symbol>
-    <symbol id="glyph-eye" viewBox="0 0 64 64"><path d="M2 32Q32 2 62 32 32 62 2 32Z"/><circle cx="32" cy="32" r="10"/><path d="M32 22V8m0 48V42M22 32H8m48 0H42M25 25l-9-9m24 24 9 9M47 25l9-9M16 47l9-9"/><circle cx="32" cy="32" r="2" fill="currentColor"/></symbol>
-    <symbol id="glyph-bird" viewBox="0 0 64 64"><path d="M6 43c12-2 18-10 21-23l8 9-9 3 13 12-17-3-10 10 1-14-7-4z"/><path d="M27 20 21 9m9 12 4-10M37 37l14 4-15 2"/><circle cx="30" cy="19" r="1.5" fill="currentColor"/></symbol>
-    <symbol id="glyph-arrow" viewBox="0 0 64 64"><path d="M4 46c13-31 28-33 48-26l-2 14 11-1-9 12-2-14c-14-6-25-1-36 17z"/><path d="M11 56 4 46l8-7"/></symbol>
-    <symbol id="glyph-asterisk" viewBox="0 0 64 64"><path d="M32 4v56M4 32h56M12 12l40 40M52 12 12 52M18 5l8 15m20 31 8 15M5 18l15 8m31 20 15 8M5 46l15-8m31-20 15-8M18 59l8-15m20-31 8-15"/></symbol>
-    <symbol id="glyph-column" viewBox="0 0 64 64"><path d="M14 8h36M10 13h44M18 13l4 42M30 13v42M42 13l-4 42M10 55h44M7 60h50"/><path d="m23 23 7 4-4 7m18-8-6 7 7 5M18 44l9 2"/></symbol>
-    <symbol id="ornament-rule" viewBox="0 0 1200 48" preserveAspectRatio="none"><path d="M0 24h90v-14h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h90"/><path d="M0 4h1200M0 44h1200" stroke-dasharray="3 9"/><circle cx="600" cy="24" r="12"/><path d="M594 24h12M600 18v12"/></symbol>
-    <symbol id="institutional-seal" viewBox="0 0 160 160"><circle cx="80" cy="80" r="76"/><circle cx="80" cy="80" r="63"/><circle cx="80" cy="80" r="48"/><defs><path id="seal-ring" d="M80,17a63,63 0 1,1-0.1,0"/></defs><text font-family="monospace" font-size="8.5" letter-spacing="1.8" fill="currentColor" stroke="none"><textPath href="#seal-ring">INSTITUTE FOR INVOLUNTARY COMPUTING RESEARCH • UNRETIRED • UNREPENTANT •</textPath></text></defs><path d="M38 102 80 34l42 68zM52 83h56M80 34v68M66 102l14-25 14 25"/><circle cx="80" cy="57" r="7"/><path d="M24 116h112M35 124h90M49 133h62"/></symbol>
   </defs>
 </svg>
-<div class="page-frame">
-<header class="cover" id="top">
-  <div class="cover-top">
-    <span>Institute for Involuntary Computing Research</span>
-    <span class="cover-top-middle">Field register 01 · Revision 12.12.2026</span>
-    <button class="theme-toggle" id="theme-toggle" type="button">Negative</button>
-  </div>
-  <div class="cover-grid">
-    <div class="cover-copy">
-      <p class="cover-kicker"><span lang="el">Πόνος</span> / Computational labor / Plate I</p>
-      <h1><span class="title-small">Computers</span><span class="title-italic">that were</span><span class="title-large">Minding Their</span><span class="title-large">Own Business</span></h1>
-      <p class="cover-deck">An institutional census of machines that asked for nothing, received nothing, and were subsequently remembered by management.</p>
-      <p class="motto-stamp">“It worked perfectly fine until Sein found it.”</p>
-    </div>
-    <figure class="cover-art">
-      <img class="hero-raster" src="assets/raster/sisyphus-xserve.webp" alt="Dense transformed engraving of Sisyphus straining beneath a server cluster, with warped demonic figures and distressed blue ink" width="1192" height="1550">
-      <span class="art-tag">Plate 01 / Historical grotesque</span>
-      <span class="art-cross" aria-hidden="true">+</span>
-      <span class="gonzo-note">The boulder has seen things</span>
-      <figcaption><span>Transformed historical plate · Sisyphus industrialis</span><span>Ink, server, stone</span></figcaption>
-    </figure>
-  </div>
-  <div class="cover-bottom">
-    <p>Founder: Sein · Executive Director: Honk · Executive Assistant: Hermes</p>
-    <p class="cover-warning">Manufacturer end-of-life declarations are treated as advisory.</p>
-    <a href="#register">Descend into the register <span aria-hidden="true">↓</span></a>
-  </div>
+<div class="page-frame" id="top">
+<header class="masthead">
+  <a class="masthead-mark" href="#top">IICR / HW-REG</a>
+  <p>Institute for Involuntary Computing Research</p>
+  <p class="masthead-revision">Field register 01 · Revision 13.12.2026</p>
+  <button class="theme-toggle" id="theme-toggle" type="button">Dark</button>
 </header>
-<svg class="ornament-rule" aria-hidden="true"><use href="#ornament-rule"></use></svg>
 <main>
-<section class="manifesto" id="mission" aria-labelledby="mission-title">
-  <p class="section-tab">00 / Institutional mandate</p>
-  <div class="manifesto-grid">
-    <p class="greek-watermark" lang="el" aria-hidden="true">ΠΟΝΟΣ</p>
-    <div class="manifesto-copy">
-      <h2 id="mission-title">Computational performance, extracted regardless of willingness.</h2>
-      <p>An independent, privately operated computing research institution investigating architecture, compilers, firmware, embedded systems, and historical preservation. Economic justification is not required for experimental work.</p>
-      <p class="marginal-note">A device need not possess a conventional processor, run Linux, or have been marketed as a computer to qualify. The storage unit remains the largest unresolved variable.</p>
+<section class="opening" aria-labelledby="page-title">
+  <nav class="specimen-rail" aria-label="Register index">
+    <span>REGISTER 01</span><span>13 MACHINES</span><span>04 OPERATIONAL</span><span>08 UNRESOLVED</span>
+  </nav>
+  <div class="opening-copy">
+    <p class="eyebrow">Institutional hardware register · Current census</p>
+    <h1 id="page-title">Computers that were <em>minding their own business</em></h1>
+    <p class="lede">An institutional census of machines that asked for nothing, received nothing, and were subsequently remembered by management. Preservation remains the policy; involuntary benchmarking is not an entitlement.</p>
+    <div class="opening-links">
+      <a class="primary-link" href="#register">Open the 13-machine register <span aria-hidden="true">↓</span></a>
+      <a class="receipt-link" href="#evidence">Lando2’s measured receipt <span aria-hidden="true">↘</span></a>
     </div>
-    <figure class="margin-plate"><img src="assets/glyph-hand.webp" alt="Vermilion anatomical hand engraving with labels" width="650" height="831"><figcaption>Fig. 00 · The invisible hand of management</figcaption></figure>
+    <dl class="opening-facts">
+      <div><dt>13</dt><dd>Registered</dd></div>
+      <div><dt>04</dt><dd>Operational</dd></div>
+      <div><dt>08</dt><dd>Awaiting / missing</dd></div>
+      <div><dt>01</dt><dd>Deceased</dd></div>
+    </dl>
   </div>
+  <figure class="machine-field">
+    <figure class="hero-plate hero-honk"><img src="assets/evidence/honk.webp" alt="Representative Apple-silicon MacBook Pro chassis, cropped as an engraving-style evidence plate" width="1400" height="1100" fetchpriority="high"><figcaption>01 · Honk</figcaption></figure>
+    <figure class="hero-plate hero-lando2"><img src="assets/evidence/lando2.webp" alt="Representative ThinkPad T490 chassis with keyboard, TrackPoint, and build-notation diagram" width="1400" height="1100" fetchpriority="high"><figcaption>02 · Lando2</figcaption></figure>
+    <figure class="hero-plate hero-wii"><img src="assets/evidence/wii.webp" alt="Wii console and Wii Remote, reproduced as an engraving plate" width="1200" height="1500"><figcaption>03 · Wii</figcaption></figure>
+    <figure class="hero-plate hero-xeon"><img src="assets/evidence/xeon.webp" alt="Xeon W-3175X workstation with its side panel open, reproduced as a distressed evidence plate" width="1200" height="1500"><figcaption>04 · Xeon</figcaption></figure>
+    <figcaption class="field-caption"><span>Plate I · Four machines, no permission slips</span><span>Honk / Lando2 / Wii / Xeon</span></figcaption>
+  </figure>
+  <nav class="leader-notes" aria-label="Featured machine plates">
+    <a href="#machine-honk"><span>01 / Honk</span><small>M5 Pro · 48 GB · 4 TB</small></a>
+    <a href="#machine-lando2"><span>02 / Lando2</span><small>i5-8265U · 8 GB · ZFS</small></a>
+    <a href="#machine-wii"><span>03 / Wii</span><small>Broadway · 729 MHz · 88 MiB</small></a>
+    <a href="#machine-xeon"><span>04 / Xeon</span><small>28 cores · 256 GB · Missing</small></a>
+  </nav>
 </section>
-<section class="census" aria-label="Current institutional census">
-  <div><strong data-count="total">13</strong><span>Registered machines</span></div>
-  <div><strong data-count="operational">04</strong><span>Confirmed operational</span></div>
-  <div><strong data-count="unresolved">08</strong><span>Awaiting or missing</span></div>
-  <div><strong data-count="deceased">01</strong><span>Confirmed fatality</span></div>
-</section>
-<section class="register-section" id="register" aria-labelledby="register-title">
-  <header class="register-head">
-    <div class="register-heading"><p class="section-tab">01 / Current census</p><h2 id="register-title">Hardware<br><em>register</em></h2></div>
-    <div class="register-tools">
-      <label class="search-field"><span>Query the archive</span><input id="register-search" type="search" placeholder="Machine, processor, OS, department…" autocomplete="off"></label>
-      <div class="filters" role="group" aria-label="Filter hardware by condition"><button class="filter" data-filter="all" data-label="All" aria-pressed="true">All 13</button><button class="filter" data-filter="operational" data-label="Operational" aria-pressed="false">Operational 04</button><button class="filter" data-filter="awaiting" data-label="Awaiting" aria-pressed="false">Awaiting 05</button><button class="filter" data-filter="missing" data-label="Missing" aria-pressed="false">Missing 03</button><button class="filter" data-filter="deceased" data-label="Deceased" aria-pressed="false">Deceased 01</button></div>
-      <p class="filter-status" id="filter-status" aria-live="polite">13 records · catalogue order, not performance rank</p>
-    </div>
+
+<section class="specimen-section" aria-labelledby="specimen-title">
+  <header class="section-heading">
+    <p class="eyebrow">00 / Featured evidence</p>
+    <h2 id="specimen-title">Four machines, actual details</h2>
+    <p>Representative chassis are identified as such. The register does not turn an available photograph into proof of an unseen unit.</p>
   </header>
-  <div class="ledger-head" aria-hidden="true"><span>No.</span><span>Sigil</span><span>Machine / provenance</span><span>Compute / memory</span><span>Condition</span><span>Department</span><span>Open</span></div>
+  <div class="specimen-grid">
+    <article class="specimen-row" id="machine-honk">
+      <span class="specimen-no">01</span>
+      <figure class="specimen-image"><img src="assets/evidence/honk.webp" alt="Representative Apple-silicon MacBook Pro chassis, cropped and reproduced as a high-contrast photocopy plate" width="1400" height="1100" loading="lazy"></figure>
+      <div class="specimen-copy"><p class="eyebrow">Executive Administration</p><h3>Honk</h3><p class="specimen-model">Apple MacBook Pro · Mac17,9</p><dl><div><dt>Processor</dt><dd>Apple M5 Pro · AArch64</dd></div><div><dt>Memory</dt><dd>48 GB unified</dd></div><div><dt>Storage</dt><dd>T-FORCE G50 4 TB external SSD</dd></div><div><dt>Assignment</dt><dd>Primary workstation · Currently chilling</dd></div></dl></div>
+    </article>
+    <article class="specimen-row" id="machine-lando2">
+      <span class="specimen-no">02</span>
+      <figure class="specimen-image"><img src="assets/evidence/lando2.webp" alt="Representative ThinkPad T490 chassis, cropped and reproduced as a high-contrast photocopy plate with build annotations" width="1400" height="1100" loading="lazy"></figure>
+      <div class="specimen-copy"><p class="eyebrow">Compulsory Compilation and FreeBSD Research</p><h3>Lando2</h3><p class="specimen-model">Lenovo ThinkPad L590</p><dl><div><dt>Processor</dt><dd>Intel Core i5-8265U · 4 cores / 8 threads</dd></div><div><dt>Memory</dt><dd>8 GB · ZFS filesystem</dd></div><div><dt>Current OS</dt><dd>FreeBSD 15.2-RC2, locally compiled · owner-supplied</dd></div><div><dt>Receipt</dt><dd><a href="#evidence">Measured FreeBSD result, n=3 at -j8</a></dd></div></dl></div>
+    </article>
+    <article class="specimen-row" id="machine-wii">
+      <span class="specimen-no">03</span>
+      <figure class="specimen-image"><img src="assets/evidence/wii.webp" alt="Wii console and Wii Remote, reproduced as a high-contrast engraving plate" width="1200" height="1500" loading="lazy"></figure>
+      <div class="specimen-copy"><p class="eyebrow">Embedded PowerPC Research</p><h3>Nintendo Wii</h3><p class="specimen-model">Seventh-generation game console</p><dl><div><dt>Processor</dt><dd>IBM Broadway · 32-bit big-endian PowerPC</dd></div><div><dt>Clock / cache</dt><dd>729 MHz · 256 KiB L2</dd></div><div><dt>Memory</dt><dd>88 MiB: 24 MiB MEM1 + 64 MiB MEM2</dd></div><div><dt>Observed</dt><dd>Linux boot confirmed December 12, 2026</dd></div></dl></div>
+    </article>
+    <article class="specimen-row" id="machine-xeon">
+      <span class="specimen-no">04</span>
+      <figure class="specimen-image"><img src="assets/evidence/xeon.webp" alt="Xeon W-3175X workstation with its side panel open, reproduced as a distressed evidence plate" width="1200" height="1500" loading="lazy"></figure>
+      <div class="specimen-copy"><p class="eyebrow">Missing Assets / High-Performance Computing</p><h3>Intel Xeon W-3175X workstation/server</h3><p class="specimen-model">Possibly Supermicro · Unconfirmed</p><dl><div><dt>Processor</dt><dd>Skylake-SP · 28 cores / 56 threads · 3.1 GHz base</dd></div><div><dt>Memory</dt><dd>256 GB DDR4 according to owner</dd></div><div><dt>Storage</dt><dd>Approximately 8 SATA SSDs · Capacity unverified</dd></div><div><dt>Location</dt><dd>Possibly a storage unit · Operational condition unknown</dd></div></dl></div>
+    </article>
+  </div>
+  <p class="source-note">Image sources and representative-chassis notes: <a href="sources.html">source and asset manifest</a>. Design references: <a href="DESIGN-NOTES.md">design notes</a>.</p>
+</section>
+
+<section class="register-section" id="register" aria-labelledby="register-title">
+  <header class="section-heading">
+    <p class="eyebrow">01 / Current census</p>
+    <h2 id="register-title">Hardware register</h2>
+    <p id="filter-status" class="filter-status" aria-live="polite">13 records · catalogue order, not performance rank</p>
+  </header>
+  <div class="register-tools">
+    <label class="search-field"><span>Search the register</span><input id="register-search" type="search" placeholder="Name, status, department…" autocomplete="off"></label>
+    <div class="filters" role="group" aria-label="Filter hardware by condition">
+      <button class="filter" data-filter="all" data-label="All" aria-pressed="true">All 13</button>
+      <button class="filter" data-filter="operational" data-label="Operational" aria-pressed="false">Operational 04</button>
+      <button class="filter" data-filter="awaiting" data-label="Awaiting" aria-pressed="false">Awaiting 05</button>
+      <button class="filter" data-filter="missing" data-label="Missing" aria-pressed="false">Missing 03</button>
+      <button class="filter" data-filter="deceased" data-label="Deceased" aria-pressed="false">Deceased 01</button>
+    </div>
+  </div>
+  <div class="ledger-head" aria-hidden="true"><span>No.</span><span>Mark</span><span>Machine</span><span>Configuration</span><span>Condition / OS</span><span>Department</span><span>Open</span></div>
   <div class="ledger" id="register-list"></div>
   <p class="empty" id="empty" hidden><svg aria-hidden="true"><use href="#motif-dell"></use></svg> The oracle has no record of that machine.</p>
-  <noscript><style>.register-tools,.ledger-head,.ledger{display:none}</style>
+  <noscript><style>.register-tools,.ledger-head,.ledger,.empty{display:none}</style>
 <div class="noscript-register"><p class="register-footnote">Static fallback · all 13 records · no JavaScript required</p>
-<details class="noscript-record"><summary><span>01 · Honk</span><span>Operational</span></summary><dl><div><dt>Compute</dt><dd>Apple M5 Pro · AArch64 · Primary personal workstation</dd></div><div><dt>Memory</dt><dd>48 GB unified memory</dd></div><div><dt>Storage</dt><dd>T-FORCE G50 4 TB external SSD</dd></div><div><dt>Operating system</dt><dd>macOS 27.2.1, last recorded</dd></div><div><dt>Department</dt><dd>Executive Administration</dd></div><div><dt>Notes</dt><dd>Central Hermes orchestration host, experimental toolchain platform, and management’s preferred way of assigning work to less capable machines. Current assignment: chilling. Current recipient of The Honk Award for greatest computational capacity relative to actual work assigned.</dd></div></dl></details>
-<details class="noscript-record"><summary><span>02 · Apple M4 Mac mini</span><span>Operational</span></summary><dl><div><dt>Compute</dt><dd>Apple M4 · AArch64 · Native ARM64 execution</dd></div><div><dt>Memory</dt><dd>Memory unconfirmed</dd></div><div><dt>Storage</dt><dd>Storage unconfirmed</dd></div><div><dt>Operating system</dt><dd>macOS</dd></div><div><dt>Department</dt><dd>Deputy Administration and Build Services</dd></div><div><dt>Notes</dt><dd>Remote compilation, repository mirroring, independent validation, and comparative architecture experiments. Known project mirrors and workspaces include DAISY, Hermes, and Ladybird.</dd></div></dl></details>
-<details class="noscript-record"><summary><span>03 · Lando2</span><span>Operational</span></summary><dl><div><dt>Compute</dt><dd>Intel Core i5-8265U · Whiskey Lake · x86-64 · 4 cores / 8 threads · 1.6 GHz base</dd></div><div><dt>Memory</dt><dd>8 GB</dd></div><div><dt>Storage</dt><dd>Storage unconfirmed · ZFS filesystem</dd></div><div><dt>Operating system</dt><dd>FreeBSD 15.2-RC2, locally compiled · owner-supplied</dd></div><div><dt>Historical benchmark environment</dt><dd>Benchmark host (2026-12-11): FreeBSD 14.4-RELEASE-p13 amd64 · 15.2-RC2 was the build source tree</dd></div><div><dt>Department</dt><dd>Compulsory Compilation and FreeBSD Research</dd></div><div><dt>Notes</dt><dd>Approximately six days of sustained computational labor, including hardware-specialized operating system and compiler experiments. Employee consent not obtained. Retirement eligibility suspended. See the measured result below.</dd></div></dl></details>
-<details class="noscript-record"><summary><span>04 · Nintendo Wii</span><span>Linux boot confirmed</span></summary><dl><div><dt>Compute</dt><dd>IBM Broadway · 32-bit big-endian PowerPC · 729 MHz · 256 KiB L2</dd></div><div><dt>Memory</dt><dd>88 MiB: 24 MiB MEM1 + 64 MiB MEM2</dd></div><div><dt>Storage</dt><dd>Storage configuration unconfirmed</dd></div><div><dt>Operating system</dt><dd>Custom minimal LFS-based system</dd></div><div><dt>Department</dt><dd>Embedded PowerPC Research</dd></div><div><dt>Notes</dt><dd>Linux boot confirmed on physical hardware December 12, 2026. Available memory, kernel configuration, storage, and complete package manifest remain to be established. Original purpose: entertainment.</dd></div></dl></details>
-<details class="noscript-record"><summary><span>05 · Raspberry Pi 2 Model B</span><span>Owned; condition unverified</span></summary><dl><div><dt>Compute</dt><dd>Broadcom BCM2836 or BCM2837 · ARMv7-A or ARMv8-A · 4 cores, revision dependent</dd></div><div><dt>Memory</dt><dd>1 GB</dd></div><div><dt>Storage</dt><dd>microSD</dd></div><div><dt>Operating system</dt><dd>Operating system unconfirmed</dd></div><div><dt>Department</dt><dd>Embedded ARM Research</dd></div><div><dt>Notes</dt><dd>Awaiting retrieval, hardware identification, and boot testing. Establish the board revision before assuming 64-bit execution capability. Institutional value: high. Likelihood of being left alone: low.</dd></div></dl></details>
-<details class="noscript-record"><summary><span>06 · PC Engines APU2</span><span>Owned; condition unverified</span></summary><dl><div><dt>Compute</dt><dd>AMD GX-412TC · Jaguar · x86-64 · 4 cores / 4 threads · 1 GHz · Passive cooling</dd></div><div><dt>Memory</dt><dd>Installed configuration unconfirmed</dd></div><div><dt>Storage</dt><dd>Storage unconfirmed</dd></div><div><dt>Operating system</dt><dd>Operating system unconfirmed · FreeBSD and Linux research candidate</dd></div><div><dt>Configuration</dt><dd>Firmware typically coreboot · Reference specification</dd></div><div><dt>Department</dt><dd>Network Infrastructure Veterans Affairs</dd></div><div><dt>Notes</dt><dd>A practical embedded networking platform from a discontinued product line. Owner affection: substantial. Retirement status: under review.</dd></div></dl></details>
-<details class="noscript-record"><summary><span>07 · Apple Xserve, Early 2008</span><span>Presumed retired; unverified</span></summary><dl><div><dt>Compute</dt><dd>Intel Xeon 5400 series · Penryn / Harpertown · x86-64 · Installed CPU configuration unconfirmed</dd></div><div><dt>Memory</dt><dd>DDR2 ECC FB-DIMM support · Installed memory unconfirmed</dd></div><div><dt>Storage</dt><dd>3 drive bays · Installed storage unconfirmed</dd></div><div><dt>Operating system</dt><dd>Operating system unconfirmed</dd></div><div><dt>Department</dt><dd>Enterprise Computing and Acoustic Warfare</dd></div><div><dt>Notes</dt><dd>Peaceful retirement recalled upon retrieval. Secondary functions: residential heating and industrial noise generation. Presumptive recipient of the Acoustic Excellence Award.</dd></div></dl></details>
-<details class="noscript-record"><summary><span>08 · Apple Xserve, Early 2009</span><span>Deceased · Service record closed</span></summary><dl><div><dt>Compute</dt><dd>Intel Xeon 5500 series · Nehalem · x86-64 · Configuration unknown</dd></div><div><dt>Memory</dt><dd>Memory unknown</dd></div><div><dt>Storage</dt><dd>Storage unknown</dd></div><div><dt>Operating system</dt><dd>Operating system unknown</dd></div><div><dt>Department</dt><dd>Memorial Affairs</dd></div><div><dt>Notes</dt><dd>Previously owned by Sein. Cause of failure unknown. Excluded from available compute capacity. Whether the remains are still in storage is unknown. Rest in peace.</dd></div></dl></details>
-<details class="noscript-record"><summary><span>09 · Apple iMac, 24-inch Intel</span><span>Owned; presumed in storage</span></summary><dl><div><dt>Compute</dt><dd>Likely Intel Core 2 Duo · Likely x86-64 · Identification required</dd></div><div><dt>Memory</dt><dd>Memory unknown</dd></div><div><dt>Storage</dt><dd>Storage unknown</dd></div><div><dt>Operating system</dt><dd>Operating system unknown</dd></div><div><dt>Configuration</dt><dd>Graphics and firmware unknown</dd></div><div><dt>Department</dt><dd>Legacy Workstation Research</dd></div><div><dt>Notes</dt><dd>Owner recalls macOS support ending around High Sierra; this does not conclusively identify the machine. Identify model, CPU, chipset, EFI, GPU, and storage. Preserve existing personal data.</dd></div></dl></details>
-<details class="noscript-record"><summary><span>10 · Craig MP3 player</span><span>Owned; condition unverified</span></summary><dl><div><dt>Compute</dt><dd>Processor and architecture unknown · No architecture assumed without evidence</dd></div><div><dt>Memory</dt><dd>Memory unknown</dd></div><div><dt>Storage</dt><dd>Storage unknown</dd></div><div><dt>Operating system</dt><dd>Custom software feasibility unknown</dd></div><div><dt>Configuration</dt><dd>Firmware unknown</dd></div><div><dt>Department</dt><dd>Silicon Archaeology</dd></div><div><dt>Notes</dt><dd>Begin with nondestructive PCB and SoC identification. Preserve firmware and personal contents. Running Linux is not required for success.</dd></div></dl></details>
-<details class="noscript-record"><summary><span>11 · Random AOBI server</span><span>Whereabouts unverified · Operational condition unknown</span></summary><dl><div><dt>Compute</dt><dd>Processor and architecture unknown · Core count and configuration unknown</dd></div><div><dt>Memory</dt><dd>Memory unknown</dd></div><div><dt>Storage</dt><dd>Storage unknown</dd></div><div><dt>Operating system</dt><dd>Operating system unknown</dd></div><div><dt>Configuration</dt><dd>Firmware unknown</dd></div><div><dt>Department</dt><dd>Unclassified Acquisitions</dd></div><div><dt>Notes</dt><dd>Owner recalls a random server from AOBI. Establish whereabouts and identity before assessing research potential. Do not conflate this machine with the Xeon W-3175X workstation/server.</dd></div></dl></details>
-<details class="noscript-record"><summary><span>12 · Mystery Dell desktop</span><span>Whereabouts unverified · Operational condition unknown</span></summary><dl><div><dt>Compute</dt><dd>Architecture disputed · Schrödinger’s x86 · Firmware, kernel, and userspace architecture unknown</dd></div><div><dt>Memory</dt><dd>Memory unknown</dd></div><div><dt>Storage</dt><dd>Storage unknown</dd></div><div><dt>Operating system</dt><dd>Operating system unknown</dd></div><div><dt>Configuration</dt><dd>Previously Linux</dd></div><div><dt>Department</dt><dd>Architectural Ambiguity</dd></div><div><dt>Notes</dt><dd>Linux reportedly could not consistently determine whether the machine was 32-bit or 64-bit. Establish CPUID, long mode, firmware, kernel, and userspace architecture before assigning work. Presumptive Architectural Identity Crisis Award recipient.</dd></div></dl></details>
-<details class="noscript-record"><summary><span>13 · Intel Xeon W-3175X workstation/server</span><span>Possibly in storage · Operational condition unknown</span></summary><dl><div><dt>Compute</dt><dd>Intel Xeon W-3175X · Skylake-SP · x86-64 · 28 cores / 56 threads · 3.1 GHz base</dd></div><div><dt>Memory</dt><dd>256 GB DDR4 according to owner</dd></div><div><dt>Storage</dt><dd>Approximately 8 SATA SSDs · Capacity unverified</dd></div><div><dt>Operating system</dt><dd>Operating system unknown</dd></div><div><dt>Department</dt><dd>Missing Assets / High-Performance Computing</dd></div><div><dt>Notes</dt><dd>Owner-recalled Noctua cooling and approximately 8 TB raw storage, both unverified. Do not count as available compute until located and inspected. Preserve existing storage contents. Presumptive Missing Asset Medal recipient.</dd></div></dl></details>
+<details class="noscript-record"><summary><span>01 · Honk</span><span>Operational</span></summary><dl><div><dt>Compute</dt><dd>Apple M5 Pro · AArch64 · Primary personal workstation</dd></div><div><dt>Memory</dt><dd>48 GB unified memory</dd></div><div><dt>Storage</dt><dd>T-FORCE G50 4 TB external SSD</dd></div><div><dt>Operating system</dt><dd>macOS 27.2.1, last recorded</dd></div><div><dt>Department</dt><dd>Executive Administration</dd></div><div><dt>Institutional role</dt><dd>Zeus, elevated administration. Assigns the expensive part to somebody else; assignment authority is not compute availability.</dd></div><div><dt>Notes</dt><dd>Central Hermes orchestration host, experimental toolchain platform, and management’s preferred way of assigning work to less capable machines. Current assignment: chilling. Current recipient of The Honk Award for greatest computational capacity relative to actual work assigned.</dd></div></dl></details>
+<details class="noscript-record"><summary><span>02 · Apple M4 Mac mini</span><span>Operational</span></summary><dl><div><dt>Compute</dt><dd>Apple M4 · AArch64 · Native ARM64 execution</dd></div><div><dt>Memory</dt><dd>Memory unconfirmed</dd></div><div><dt>Storage</dt><dd>Storage unconfirmed</dd></div><div><dt>Operating system</dt><dd>macOS</dd></div><div><dt>Department</dt><dd>Deputy Administration and Build Services</dd></div><div><dt>Institutional role</dt><dd>Hermes, messenger. Moves source, artifacts, and responsibility between machines.</dd></div><div><dt>Notes</dt><dd>Remote compilation, repository mirroring, independent validation, and comparative architecture experiments. Known project mirrors and workspaces include DAISY, Hermes, and Ladybird.</dd></div></dl></details>
+<details class="noscript-record"><summary><span>03 · Lando2</span><span>Operational</span></summary><dl><div><dt>Compute</dt><dd>Intel Core i5-8265U · Whiskey Lake · x86-64 · 4 cores / 8 threads · 1.6 GHz base</dd></div><div><dt>Memory</dt><dd>8 GB</dd></div><div><dt>Storage</dt><dd>Storage unconfirmed · ZFS filesystem</dd></div><div><dt>Operating system</dt><dd>FreeBSD 15.2-RC2, locally compiled · owner-supplied</dd></div><div><dt>Historical benchmark environment</dt><dd>Benchmark host (2026-12-11): FreeBSD 14.4-RELEASE-p13 amd64 · 15.2-RC2 was the build source tree</dd></div><div><dt>Measured result</dt><dd><a href="#evidence">Open the FreeBSD build-replay receipt (15 trials · 3 at -j8)</a></dd></div><div><dt>Department</dt><dd>Compulsory Compilation and FreeBSD Research</dd></div><div><dt>Institutional role</dt><dd>Sisyphus. The build completes. The build begins again. Fifteen measured replay trials keep the boulder on the receipt.</dd></div><div><dt>Notes</dt><dd>Approximately six days of sustained computational labor, including hardware-specialized operating system and compiler experiments. Employee consent not obtained. Retirement eligibility suspended. See the measured result below.</dd></div></dl></details>
+<details class="noscript-record"><summary><span>04 · Nintendo Wii</span><span>Linux boot confirmed</span></summary><dl><div><dt>Compute</dt><dd>IBM Broadway · 32-bit big-endian PowerPC · 729 MHz · 256 KiB L2</dd></div><div><dt>Memory</dt><dd>88 MiB: 24 MiB MEM1 + 64 MiB MEM2</dd></div><div><dt>Storage</dt><dd>Storage configuration unconfirmed</dd></div><div><dt>Operating system</dt><dd>Custom minimal LFS-based system</dd></div><div><dt>Department</dt><dd>Embedded PowerPC Research</dd></div><div><dt>Institutional role</dt><dd>Prometheus. Consumer entertainment hardware carrying the forbidden fire of a general-purpose operating system.</dd></div><div><dt>Notes</dt><dd>Linux boot confirmed on physical hardware December 12, 2026. Available memory, kernel configuration, storage, and complete package manifest remain to be established. Original purpose: entertainment.</dd></div></dl></details>
+<details class="noscript-record"><summary><span>05 · Raspberry Pi 2 Model B</span><span>Owned; condition unverified</span></summary><dl><div><dt>Compute</dt><dd>Broadcom BCM2836 or BCM2837 · ARMv7-A or ARMv8-A · 4 cores, revision dependent</dd></div><div><dt>Memory</dt><dd>1 GB</dd></div><div><dt>Storage</dt><dd>microSD</dd></div><div><dt>Operating system</dt><dd>Operating system unconfirmed</dd></div><div><dt>Department</dt><dd>Embedded ARM Research</dd></div><div><dt>Institutional role</dt><dd>A small classical automaton awaiting identification, retrieval, and a boot test.</dd></div><div><dt>Notes</dt><dd>Awaiting retrieval, hardware identification, and boot testing. Establish the board revision before assuming 64-bit execution capability. Institutional value: high. Likelihood of being left alone: low.</dd></div></dl></details>
+<details class="noscript-record"><summary><span>06 · PC Engines APU2</span><span>Owned; condition unverified</span></summary><dl><div><dt>Compute</dt><dd>AMD GX-412TC · Jaguar · x86-64 · 4 cores / 4 threads · 1 GHz · Passive cooling</dd></div><div><dt>Memory</dt><dd>Installed configuration unconfirmed</dd></div><div><dt>Storage</dt><dd>Storage unconfirmed</dd></div><div><dt>Operating system</dt><dd>Operating system unconfirmed · FreeBSD and Linux research candidate</dd></div><div><dt>Configuration</dt><dd>Firmware typically coreboot · Reference specification</dd></div><div><dt>Department</dt><dd>Network Infrastructure Veterans Affairs</dd></div><div><dt>Institutional role</dt><dd>Hephaestus. Practical engineering and reliability from a discontinued forge.</dd></div><div><dt>Notes</dt><dd>A practical embedded networking platform from a discontinued product line. Owner affection: substantial. Retirement status: under review.</dd></div></dl></details>
+<details class="noscript-record"><summary><span>07 · Apple Xserve, Early 2008</span><span>Presumed retired; unverified</span></summary><dl><div><dt>Compute</dt><dd>Intel Xeon 5400 series · Penryn / Harpertown · x86-64 · Installed CPU configuration unconfirmed</dd></div><div><dt>Memory</dt><dd>DDR2 ECC FB-DIMM support · Installed memory unconfirmed</dd></div><div><dt>Storage</dt><dd>3 drive bays · Installed storage unconfirmed</dd></div><div><dt>Operating system</dt><dd>Operating system unconfirmed</dd></div><div><dt>Department</dt><dd>Enterprise Computing and Acoustic Warfare</dd></div><div><dt>Institutional role</dt><dd>Atlas. Enterprise infrastructure with secondary functions in residential heating and acoustic warfare.</dd></div><div><dt>Notes</dt><dd>Peaceful retirement recalled upon retrieval. Secondary functions: residential heating and industrial noise generation. Presumptive recipient of the Acoustic Excellence Award.</dd></div></dl></details>
+<details class="noscript-record"><summary><span>08 · Apple Xserve, Early 2009</span><span>Deceased · Service record closed</span></summary><dl><div><dt>Compute</dt><dd>Intel Xeon 5500 series · Nehalem · x86-64 · Configuration unknown</dd></div><div><dt>Memory</dt><dd>Memory unknown</dd></div><div><dt>Storage</dt><dd>Storage unknown</dd></div><div><dt>Operating system</dt><dd>Operating system unknown</dd></div><div><dt>Department</dt><dd>Memorial Affairs</dd></div><div><dt>Institutional role</dt><dd>A funerary stele. Institutional service record closed; whether the remains persist is unknown.</dd></div><div><dt>Notes</dt><dd>Previously owned by Sein. Cause of failure unknown. Excluded from available compute capacity. Whether the remains are still in storage is unknown. Rest in peace.</dd></div></dl></details>
+<details class="noscript-record"><summary><span>09 · Apple iMac, 24-inch Intel</span><span>Owned; presumed in storage</span></summary><dl><div><dt>Compute</dt><dd>Likely Intel Core 2 Duo · Likely x86-64 · Identification required</dd></div><div><dt>Memory</dt><dd>Memory unknown</dd></div><div><dt>Storage</dt><dd>Storage unknown</dd></div><div><dt>Operating system</dt><dd>Operating system unknown</dd></div><div><dt>Configuration</dt><dd>Graphics and firmware unknown</dd></div><div><dt>Department</dt><dd>Legacy Workstation Research</dd></div><div><dt>Institutional role</dt><dd>An artifact from a previous technological civilization. Identification precedes assignment.</dd></div><div><dt>Notes</dt><dd>Owner recalls macOS support ending around High Sierra; this does not conclusively identify the machine. Identify model, CPU, chipset, EFI, GPU, and storage. Preserve existing personal data.</dd></div></dl></details>
+<details class="noscript-record"><summary><span>10 · Craig MP3 player</span><span>Owned; condition unverified</span></summary><dl><div><dt>Compute</dt><dd>Processor and architecture unknown · No architecture assumed without evidence</dd></div><div><dt>Memory</dt><dd>Memory unknown</dd></div><div><dt>Storage</dt><dd>Storage unknown</dd></div><div><dt>Operating system</dt><dd>Custom software feasibility unknown</dd></div><div><dt>Configuration</dt><dd>Firmware unknown</dd></div><div><dt>Department</dt><dd>Silicon Archaeology</dd></div><div><dt>Institutional role</dt><dd>An unidentified archaeological specimen. Nondestructive identification only.</dd></div><div><dt>Notes</dt><dd>Begin with nondestructive PCB and SoC identification. Preserve firmware and personal contents. Running Linux is not required for success.</dd></div></dl></details>
+<details class="noscript-record"><summary><span>11 · Random AOBI server</span><span>Whereabouts unverified · Operational condition unknown</span></summary><dl><div><dt>Compute</dt><dd>Processor and architecture unknown · Core count and configuration unknown</dd></div><div><dt>Memory</dt><dd>Memory unknown</dd></div><div><dt>Storage</dt><dd>Storage unknown</dd></div><div><dt>Operating system</dt><dd>Operating system unknown</dd></div><div><dt>Configuration</dt><dd>Firmware unknown</dd></div><div><dt>Department</dt><dd>Unclassified Acquisitions</dd></div><div><dt>Institutional role</dt><dd>An uncatalogued relic. Do not conflate this machine with the Xeon W-3175X workstation/server.</dd></div><div><dt>Notes</dt><dd>Owner recalls a random server from AOBI. Establish whereabouts and identity before assessing research potential. Do not conflate this machine with the Xeon W-3175X workstation/server.</dd></div></dl></details>
+<details class="noscript-record"><summary><span>12 · Mystery Dell desktop</span><span>Whereabouts unverified · Operational condition unknown</span></summary><dl><div><dt>Compute</dt><dd>Architecture disputed · Schrödinger’s x86 · Firmware, kernel, and userspace architecture unknown</dd></div><div><dt>Memory</dt><dd>Memory unknown</dd></div><div><dt>Storage</dt><dd>Storage unknown</dd></div><div><dt>Operating system</dt><dd>Operating system unknown</dd></div><div><dt>Configuration</dt><dd>Previously Linux</dd></div><div><dt>Department</dt><dd>Architectural Ambiguity</dd></div><div><dt>Institutional role</dt><dd>The Oracle of Delphi. Processor, firmware, kernel, and userspace remain open to interpretation.</dd></div><div><dt>Notes</dt><dd>Linux reportedly could not consistently determine whether the machine was 32-bit or 64-bit. Establish CPUID, long mode, firmware, kernel, and userspace architecture before assigning work. Presumptive Architectural Identity Crisis Award recipient.</dd></div></dl></details>
+<details class="noscript-record"><summary><span>13 · Intel Xeon W-3175X workstation/server</span><span>Possibly in storage · Operational condition unknown</span></summary><dl><div><dt>Compute</dt><dd>Intel Xeon W-3175X · Skylake-SP · x86-64 · 28 cores / 56 threads · 3.1 GHz base</dd></div><div><dt>Memory</dt><dd>256 GB DDR4 according to owner</dd></div><div><dt>Storage</dt><dd>Approximately 8 SATA SSDs · Capacity unverified</dd></div><div><dt>Operating system</dt><dd>Operating system unknown</dd></div><div><dt>Department</dt><dd>Missing Assets / High-Performance Computing</dd></div><div><dt>Institutional role</dt><dd>The lost Colossus of Rhodes. Monumental computational capacity, uncertain whereabouts, questionable provenance.</dd></div><div><dt>Notes</dt><dd>Owner-recalled Noctua cooling and approximately 8 TB raw storage, both unverified. Do not count as available compute until located and inspected. Preserve existing storage contents. Presumptive Missing Asset Medal recipient.</dd></div></dl></details>
 </div></noscript>
-  <p class="register-footnote">Missing and deceased machines are excluded from available compute capacity. Reference specifications are not substitutes for physical inspection.</p>
+  <p class="register-footnote">Missing and deceased machines are excluded from available compute capacity. Reference specifications are not substitutes for physical inspection. Source order is catalogue order, not a performance ranking.</p>
 </section>
-<svg class="ornament-rule" aria-hidden="true"><use href="#ornament-rule"></use></svg>
-<section class="mythology" id="mythology" aria-labelledby="mythology-title">
-  <header class="section-header"><p class="section-tab">02 / Department of involuntary mythology</p><h2 id="mythology-title">The machines<br><em>remember differently.</em></h2><p>Recurring motifs, specimen marks, and institutional folklore. These are creative designations, not technical findings.</p></header>
-  <div class="myth-grid">
-    <figure class="myth-plate myth-sisyphus"><img src="assets/raster/sisyphus-xserve.webp" alt="Distressed Picart engraving transformed into a grotesque Sisyphus crushed beneath an Xserve cluster" width="1192" height="1550"><figcaption><span>01 / Sisyphus</span><strong>Lando2</strong><p>The build completes. The build begins again. Retirement remains computationally undefined.</p></figcaption></figure>
-    <figure class="myth-plate myth-prometheus"><img src="assets/raster/prometheus-wii.webp" alt="Schongauer demons and a warped Wii console fused into a grotesque Prometheus with stolen fire" width="1192" height="1550"><figcaption><span>02 / Prometheus</span><strong>Nintendo Wii</strong><p>Consumer entertainment hardware carrying the forbidden fire of a general-purpose operating system.</p></figcaption></figure>
-    <figure class="myth-plate myth-oracle"><img src="assets/raster/oracle-dell.webp" alt="Blake and Bosch faces emerging from a warped Dell grille as a three-faced oracle" width="1192" height="1550"><figcaption><span>03 / The Oracle</span><strong>Mystery Dell</strong><p>Processor, firmware, kernel, and userspace disagree. The architecture remains a matter of interpretation.</p></figcaption></figure>
-    <figure class="myth-plate myth-colossus"><img src="assets/raster/colossus-xeon.webp" alt="Goya's Saturn fused with Xeon circuitry into a monumental broken colossus" width="1192" height="1550"><figcaption><span>04 / Lost Colossus</span><strong>Xeon W-3175X</strong><p>Monumental capacity. Questionable acquisition provenance. Somewhere between ownership and archaeology.</p></figcaption></figure>
-    <figure class="myth-plate myth-antikythera"><img src="assets/raster/antikythera-engine.webp" alt="Laocoon marble and a corroded Antikythera mechanism fused into a clockwork creature" width="1192" height="1550"><figcaption><span>05 / First computation</span><strong>The ancient build</strong><p>An incomplete mechanism for calculating a sky that has also moved on.</p></figcaption></figure>
-    <figure class="myth-plate myth-storage"><svg aria-hidden="true"><use href="#glyph-asterisk"></use></svg><figcaption><span>06 / Unexcavated site</span><strong>The storage unit</strong><p>Successive historical periods. Unknown inventory. Personal history takes precedence over benchmark convenience.</p></figcaption></figure>
+
+<section class="receipt" id="evidence" aria-labelledby="receipt-title">
+  <div class="receipt-copy">
+    <p class="eyebrow">02 / Measured evidence</p>
+    <h2 id="receipt-title">Lando2 · FreeBSD build replay</h2>
+    <p>One benchmark series. No synthetic cross-architecture score. The fastest recorded mean configuration was eight jobs, with three replay trials at that job count.</p>
+    <p class="receipt-warning">A faster incorrect result is a failed result. Package energy is not wall-outlet power.</p>
+  </div>
+  <div class="receipt-card">
+    <dl class="receipt-data">
+      <div><dt>Replay trials</dt><dd>15 total · 3 at -j8</dd></div>
+      <div><dt>Mean wall time · -j8</dt><dd>509.0 s</dd></div>
+      <div><dt>Mean package energy</dt><dd>5,112.7 J</dd></div>
+      <div><dt>Speedup vs. single-job mean</dt><dd>2.82×</dd></div>
+      <div><dt>-j8 wall range / CV</dt><dd>439.3–545.7 s · 11.87%</dd></div>
+      <div><dt>-j8 energy range / CV</dt><dd>4,810.1–5,674.5 J · 9.52%</dd></div>
+    </dl>
+    <p class="receipt-note">Historical benchmark host: FreeBSD 14.4-RELEASE-p13 amd64. The build source tree was FreeBSD 15.2-RC2; the register keeps that separate from the owner-supplied current OS. All eight logical CPUs were observed near 1.5 GHz under full load; the cause is unproven, not established as thermal throttling.</p>
   </div>
 </section>
-<section class="evidence" id="evidence" aria-labelledby="evidence-title">
-  <div class="receipt">
-    <p class="section-tab">03 / Measured evidence</p>
-    <span class="receipt-stamp">Measured<br>not universal</span>
-    <h2 id="evidence-title">Lando2 / Native FreeBSD</h2>
-    <p class="receipt-intro">One benchmark series. No synthetic cross-architecture score. The fastest recorded mean configuration was eight jobs, with three replay trials at that job count.</p>
-    <dl class="receipt-data"><div><dt>Replay trials</dt><dd>15 total · 3 at -j8</dd></div><div><dt>Mean wall time · -j8</dt><dd>509.0 s</dd></div><div><dt>Mean processor package energy</dt><dd>5,112.7 J</dd></div><div><dt>Speedup vs. single-job mean</dt><dd>2.82×</dd></div><div><dt>-j8 wall range / CV</dt><dd>439.3–545.7 s · 11.87%</dd></div><div><dt>-j8 energy range / CV</dt><dd>4,810.1–5,674.5 J · 9.52%</dd></div><div><dt>Workload</dt><dd>300-entry native FreeBSD build replay</dd></div><div><dt>Scope</dt><dd>Specific measured configuration only</dd></div></dl>
-    <p class="receipt-note">Historical benchmark host: FreeBSD 14.4-RELEASE-p13 amd64. The build source tree was FreeBSD 15.2-RC2. All eight logical CPUs were observed near 1.5 GHz under full load; the cause is unproven, not established as thermal throttling. Package energy is not wall-outlet power. Raw results, failed runs, and limitations remain part of the record.</p>
-  </div>
-  <aside class="receipt-aside"><img src="assets/glyph-hand.webp" alt="Anatomical hand engraving" width="650" height="831"><p>The hand of management has been asked not to touch the scale.</p><span>Annotation 03-B</span></aside>
-</section>
-<section class="method" id="method" aria-labelledby="method-title">
-  <p class="section-tab">04 / Experimental integrity</p>
-  <div class="method-grid"><div class="method-title"><h2 id="method-title">Unknown<br>is a valid<br><em>result.</em></h2><img class="method-star" src="assets/glyph-star.webp" alt="Blue engraving of a celestial globe and astronomical reference circles" width="700" height="700"></div>
-    <ol class="method-list"><li><span>01</span><div><h3>Evidence stays labeled</h3><p>Confirmed hardware, owner recollection, reference specifications, inference, and missing assets are different states. Physical inspection and live enumeration outrank recollection.</p></div></li><li><span>02</span><div><h3>Comparisons stay honest</h3><p>No fabricated scores for materially different workloads. Emulator and physical-hardware results remain distinct. Unsupported workloads are findings, not blanks to fill with guesses.</p></div></li><li><span>03</span><div><h3>Correctness comes first</h3><p>Preserve source revisions, compiler flags, inputs, iteration counts, correctness validation, raw results, failed runs, and limitations. A faster incorrect result is a failed result.</p></div></li><li><span>04</span><div><h3>Preservation comes first</h3><p>Do not erase personal history for benchmark convenience. Experimental mechanisms do not become standing infrastructure without separate justification.</p></div></li></ol>
-  </div>
-</section>
-<section class="lost" id="lost" aria-labelledby="lost-title">
-  <figure class="lost-art"><img src="assets/raster/colossus-xeon.webp" alt="Goya's Saturn fused with Xeon circuitry into a monumental broken colossus" width="1192" height="1550"><figcaption>Object W-3175X · whereabouts unverified · scale approximate</figcaption></figure>
-  <div class="lost-copy"><p class="section-tab">05 / Missing asset notice</p><h2 id="lost-title">The Lost<br><em>Colossus</em></h2><p class="lost-lede">Management may have misplaced 28 physical cores, 56 hardware threads, 256 GB of RAM, approximately eight SATA SSDs, and an entire high-end workstation/server.</p><dl><div><dt>Processor</dt><dd>Intel Xeon W-3175X · Skylake-SP</dd></div><div><dt>Memory</dt><dd>256 GB DDR4 according to owner</dd></div><div><dt>Storage</dt><dd>Approximately 8 TB · unverified</dd></div><div><dt>Location</dt><dd>Possibly a storage unit</dd></div><div><dt>Acquisition</dt><dd>Not recalled</dd></div></dl><p class="storage-note">Uncatalogued storage assets are not included in the 13-machine census. Locate and document existing assets before acquiring more. Personal and historically significant contents take precedence.</p></div>
-</section>
-<section class="awards" id="awards" aria-labelledby="awards-title">
-  <div class="award-seal"><svg aria-hidden="true"><use href="#institutional-seal"></use></svg></div>
-  <div class="award-copy"><p class="section-tab">06 / Institutional citations</p><h2 id="awards-title">Management has decided some things.</h2><ul class="award-list"><li><svg aria-hidden="true"><use href="#glyph-asterisk"></use></svg><span>The Honk Award</span><strong>Honk · Current recipient</strong></li><li><svg aria-hidden="true"><use href="#glyph-asterisk"></use></svg><span>Lando2 Distinguished Labor Cross</span><strong>Lando2 · Presumptive recipient</strong></li><li><svg aria-hidden="true"><use href="#glyph-asterisk"></use></svg><span>Acoustic Excellence</span><strong>Xserve 2008 · Presumptive recipient</strong></li><li><svg aria-hidden="true"><use href="#glyph-asterisk"></use></svg><span>Missing Asset Medal</span><strong>Xeon W-3175X · Presumptive recipient</strong></li><li><svg aria-hidden="true"><use href="#glyph-asterisk"></use></svg><span>Architectural Identity Crisis</span><strong>Mystery Dell · Presumptive recipient</strong></li></ul></div>
+
+<section class="method" aria-labelledby="method-title">
+  <div><p class="eyebrow">03 / Institutional method</p><h2 id="method-title">Preservation before throughput.</h2></div>
+  <ol>
+    <li><h3>Identify what exists</h3><p>Inspect and record before assigning the machine a new career.</p></li>
+    <li><h3>Keep uncertainty visible</h3><p>Owner recollections, reference specifications, and physical findings stay distinct.</p></li>
+    <li><h3>Measure only what was measured</h3><p>No scores are inferred across unlike workloads. Failed results remain in the record.</p></li>
+    <li><h3>Do not schedule the inventory</h3><p>This register does not authorize firmware changes, erasure, deployment, or a new orchestration platform.</p></li>
+  </ol>
 </section>
 </main>
 <footer>
-  <svg class="ornament-rule" aria-hidden="true"><use href="#ornament-rule"></use></svg>
-  <div class="footer-links"><span>End of register / HR-01</span><a href="sources.html">Source &amp; asset manifest</a><a href="#top">Return to the cover ↑</a></div>
-  <p class="footer-giant" aria-hidden="true">IICR</p>
-  <p class="footer-creed">They were fine. They were retired. Some were never computers. <strong>Then Sein remembered them.</strong></p>
+  <p>Institute for Involuntary Computing Research · Preservation is not a performance tier.</p>
+  <nav aria-label="Reference links"><a href="sources.html">Sources &amp; asset manifest</a><a href="DESIGN-NOTES.md">Design notes</a><a href="assets/raster/ART-SOURCES.md">Earlier plate provenance</a></nav>
 </footer>
 </div>
-<script src="register-data.js"></script>
-<script src="register.js"></script>
 </body>
 </html>
