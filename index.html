@@ -1,749 +1,93 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A fictional benchmark leaderboard for computers that asked for nothing and received nothing.">
-  <meta name="theme-color" content="#f3f0e7">
-  <title>Computers That Were Minding Their Own Business</title>
-  <script>
-    try {
-      const savedTheme = localStorage.getItem("quiet-computers-theme");
-      if (savedTheme === "light" || savedTheme === "dark") {
-        document.documentElement.dataset.theme = savedTheme;
-      }
-    } catch (_) {}
-  </script>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f3f0e7;
-      --surface: #faf8f2;
-      --ink: #20231f;
-      --muted: #64685f;
-      --line: #d2cfc3;
-      --accent: #245f47;
-      --leader: #e7ede4;
-      --focus: #9a4f16;
-      --shadow: 0 1px 0 rgba(32, 35, 31, 0.04);
-    }
-
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --paper: #151713;
-      --surface: #1b1e19;
-      --ink: #edf0e7;
-      --muted: #a7ac9f;
-      --line: #363b32;
-      --accent: #94c7a8;
-      --leader: #202a22;
-      --focus: #efb36d;
-      --shadow: none;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        color-scheme: dark;
-        --paper: #151713;
-        --surface: #1b1e19;
-        --ink: #edf0e7;
-        --muted: #a7ac9f;
-        --line: #363b32;
-        --accent: #94c7a8;
-        --leader: #202a22;
-        --focus: #efb36d;
-        --shadow: none;
-      }
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      background: var(--paper);
-    }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
-      font-size: 1rem;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    button,a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    a {
-      color: inherit;
-      text-underline-offset: 0.2em;
-    }
-
-    a:hover {
-      color: var(--accent);
-    }
-
-    :focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: 4px;
-    }
-
-    .skip-link {
-      position: absolute;
-      top: 0.75rem;
-      left: 0.75rem;
-      z-index: 10;
-      padding: 0.65rem 1rem;
-      background: var(--ink);
-      color: var(--paper);
-      transform: translateY(-180%);
-    }
-
-    .skip-link:focus {
-      transform: translateY(0);
-    }
-
-    .page-shell {
-      width: min(100% - 2rem, 76rem);
-      margin-inline: auto;
-    }
-
-    .utility-bar {
-      display: flex;
-      min-height: 3.75rem;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-      line-height: 1.4;
-      text-transform: uppercase;
-    }
-
-    .theme-toggle {
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0.5rem 0;
-      border: 0;
-      background: transparent;
-      color: var(--ink);
-      cursor: pointer;
-      font-family: inherit;
-      font-size: inherit;
-      letter-spacing: inherit;
-      text-transform: inherit;
-      text-decoration: underline;
-      text-decoration-color: var(--line);
-      text-underline-offset: 0.35em;
-    }
-
-    .masthead {
-      display: grid;
-      grid-template-columns: minmax(0, 1.8fr) minmax(16rem, 0.8fr);
-      gap: clamp(2rem, 6vw, 6rem);
-      align-items: end;
-      padding: clamp(3.5rem, 8vw, 7.5rem) 0 clamp(3rem, 6vw, 5.5rem);
-    }
-
-    h1,
-    h2,
-    p {
-      margin-top: 0;
-    }
-
-    h1 {
-      max-width: 12ch;
-      margin-bottom: 0;
-      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-      font-size: clamp(3rem, 7.2vw, 6.8rem);
-      font-weight: 600;
-      letter-spacing: -0.052em;
-      line-height: 0.94;
-      text-wrap: balance;
-    }
-
-    h1 span {
-      display: block;
-      color: var(--accent);
-      font-weight: 400;
-      font-style: italic;
-      letter-spacing: -0.045em;
-    }
-
-    .standfirst {
-      padding-bottom: 0.4rem;
-    }
-
-    .standfirst .lede {
-      margin-bottom: 1.5rem;
-      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-      font-size: clamp(1.25rem, 2vw, 1.55rem);
-      line-height: 1.4;
-    }
-
-    .disclosure {
-      margin-bottom: 0;
-      padding-top: 1rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.65;
-    }
-
-    .standings {
-      padding-top: 1.5rem;
-      border-top: 2px solid var(--ink);
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 2rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .kicker {
-      margin-bottom: 0.4rem;
-      color: var(--muted);
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.09em;
-      line-height: 1.4;
-      text-transform: uppercase;
-    }
-
-    h2 {
-      margin-bottom: 0;
-      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-      font-size: clamp(2rem, 4vw, 3.25rem);
-      font-weight: 500;
-      letter-spacing: -0.035em;
-      line-height: 1.05;
-    }
-
-    .sort-control {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0.25rem 1rem;
-    }
-
-    .sort-label {
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    .sort-button {
-      min-height: 44px;
-      padding: 0.5rem 0.15rem;
-      border: 0;
-      border-bottom: 2px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 0.82rem;
-    }
-
-    .sort-button:hover {
-      color: var(--ink);
-    }
-
-    .sort-button[aria-pressed="true"] {
-      border-bottom-color: var(--accent);
-      color: var(--accent);
-      font-weight: 650;
-    }
-
-    .table-region {
-      overflow-x: auto;
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      scrollbar-color: var(--muted) transparent;
-    }
-
-    table {
-      width: 100%;
-      min-width: 53rem;
-      border-collapse: collapse;
-      text-align: left;
-    }
-
-    th,
-    td {
-      padding: 1.1rem 1rem;
-      border-bottom: 1px solid var(--line);
-      vertical-align: middle;
-    }
-
-    thead th {
-      padding-block: 0.8rem;
-      color: var(--muted);
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.055em;
-      line-height: 1.4;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    tbody tr:last-child td {
-      border-bottom: 0;
-    }
-
-    tbody tr {
-      transition: background-color 120ms ease;
-    }
-
-    tbody tr:hover {
-      background: var(--leader);
-    }
-
-    tbody tr.leader {
-      background: var(--leader);
-    }
-
-    .rank {
-      width: 4.5rem;
-      color: var(--muted);
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      font-size: 0.85rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .leader .rank {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .computer-name {
-      display: block;
-      font-weight: 650;
-      line-height: 1.35;
-    }
-
-    .computer-note {
-      display: block;
-      margin-top: 0.2rem;
-      color: var(--muted);
-      font-size: 0.78rem;
-      line-height: 1.45;
-    }
-
-    .numeric {
-      text-align: right;
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      font-size: 0.86rem;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .behavior {
-      max-width: 19rem;
-      color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.5;
-    }
-
-    .score {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .table-note {
-      margin: 0.85rem 0 0;
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    .method {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: clamp(2rem, 7vw, 7rem);
-      margin-top: clamp(4rem, 9vw, 8rem);
-      padding: 2rem 0 clamp(4rem, 8vw, 7rem);
-      border-top: 1px solid var(--line);
-    }
-
-    .method h2 {
-      max-width: 12ch;
-      font-size: clamp(2rem, 4vw, 3.5rem);
-    }
-
-    .method-intro {
-      margin-bottom: 2rem;
-      font-size: 1.05rem;
-    }
-
-    .method dl {
-      margin: 0;
-    }
-
-    .method dl > div {
-      display: grid;
-      grid-template-columns: minmax(8rem, 0.4fr) minmax(0, 1fr);
-      gap: 1.5rem;
-      padding: 1rem 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .method dt {
-      font-weight: 650;
-      font-size: 0.88rem;
-    }
-
-    .method dd {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    footer {
-      display: flex;
-      min-height: 6rem;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    footer p {
-      margin: 0;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    @media (max-width: 50rem) {
-      .masthead,
-      .method {
-        grid-template-columns: 1fr;
-      }
-
-      .masthead {
-        align-items: start;
-        gap: 2rem;
-      }
-
-      h1 {
-        max-width: 14ch;
-      }
-
-      .standfirst {
-        max-width: 36rem;
-      }
-
-      .section-heading {
-        align-items: start;
-        flex-direction: column;
-        gap: 1rem;
-      }
-
-      .sort-control {
-        justify-content: flex-start;
-      }
-
-      .method {
-        gap: 2rem;
-      }
-    }
-
-    @media (max-width: 34rem) {
-      .page-shell {
-        width: min(100% - 1.25rem, 76rem);
-      }
-
-      .utility-bar {
-        align-items: flex-start;
-        padding-block: 0.8rem;
-      }
-
-      .utility-bar > span:first-child {
-        max-width: 13rem;
-      }
-
-      .masthead {
-        padding-top: 3rem;
-      }
-
-      h1 {
-        font-size: clamp(2.75rem, 14vw, 4.3rem);
-      }
-
-      .sort-control {
-        gap: 0.15rem 0.9rem;
-      }
-
-      .sort-label {
-        width: 100%;
-      }
-
-      .method dl > div {
-        grid-template-columns: 1fr;
-        gap: 0.35rem;
-      }
-
-      footer {
-        align-items: flex-start;
-        flex-direction: column;
-        justify-content: center;
-        gap: 0.25rem;
-        padding-block: 1.5rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      tbody tr {
-        transition: none;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Institute for Involuntary Computing Research institutional hardware register: confirmed machines, unverified assets, missing hardware, and one confirmed fatality.">
+<meta name="theme-color" content="#f3f0e7">
+<title>Computers That Were Minding Their Own Business</title>
+<script>
+try { const t = localStorage.getItem("quiet-computers-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (_) {}
+</script>
+<style>
+:root{color-scheme:light;--paper:#f3f0e7;--surface:#faf8f2;--ink:#20231f;--muted:#60655c;--line:#d2cfc3;--accent:#245f47;--hover:#e7ede4;--focus:#9a4f16;--warning:#82521c;--shadow:0 1px 0 #20231f0a}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#151713;--surface:#1b1e19;--ink:#edf0e7;--muted:#a7ac9f;--line:#363b32;--accent:#94c7a8;--hover:#202a22;--focus:#efb36d;--warning:#e1b578;--shadow:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#151713;--surface:#1b1e19;--ink:#edf0e7;--muted:#a7ac9f;--line:#363b32;--accent:#94c7a8;--hover:#202a22;--focus:#efb36d;--warning:#e1b578;--shadow:none}}
+*{box-sizing:border-box}html{background:var(--paper);scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 "Avenir Next",Avenir,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input{font:inherit}a{color:inherit;text-underline-offset:.2em}a:hover{color:var(--accent)}button,a,input,summary{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid var(--focus);outline-offset:4px}[hidden]{display:none!important}
+.skip{position:absolute;top:.75rem;left:.75rem;z-index:10;padding:.65rem 1rem;background:var(--ink);color:var(--paper);transform:translateY(-180%)}.skip:focus{transform:none}.shell{width:min(100% - 2rem,80rem);margin:auto}.utility{display:flex;min-height:3.75rem;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);color:var(--muted);font:.72rem/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.055em;text-transform:uppercase}.utility-actions{display:flex;align-items:center;gap:1.25rem}.theme{min-width:44px;min-height:44px;padding:.5rem 0;border:0;background:none;color:var(--ink);cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.35em}
+.masthead{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(18rem,.75fr);gap:clamp(2rem,6vw,6rem);align-items:end;padding:clamp(3.5rem,8vw,7.5rem) 0 clamp(3rem,6vw,5.5rem)}h1,h2,h3,p{margin-top:0}.kicker{margin-bottom:.75rem;color:var(--muted);font:.7rem/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}h1{max-width:12ch;margin-bottom:0;font:600 clamp(3rem,6.8vw,6.5rem)/.94 "Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:-.052em;text-wrap:balance}h1 span{display:block;color:var(--accent);font-weight:400;font-style:italic;letter-spacing:-.045em}.motto{margin-bottom:1.25rem;font:italic clamp(1.25rem,2vw,1.55rem)/1.4 "Iowan Old Style","Palatino Linotype",Georgia,serif}.mission{margin-bottom:1.5rem;color:var(--muted);font-size:.94rem}.disclosure{margin:0;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;line-height:1.65}
+.census{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}.census>div{padding:1.4rem 1.25rem 1.5rem 0}.census>div+div{padding-left:1.25rem;border-left:1px solid var(--line)}.census strong{display:block;margin-bottom:.2rem;font:500 2rem/1 "Iowan Old Style",Georgia,serif}.census span{color:var(--muted);font-size:.78rem}
+.register{padding-top:clamp(3.5rem,7vw,6rem)}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:1.5rem}h2{margin-bottom:0;font:500 clamp(2rem,4vw,3.25rem)/1.05 "Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:-.035em}.filters{display:flex;max-width:46rem;flex-wrap:wrap;justify-content:flex-end;gap:.25rem .85rem}.filter{min-height:44px;padding:.5rem .1rem;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer;font-size:.78rem}.filter:hover{color:var(--ink)}.filter[aria-pressed="true"]{border-bottom-color:var(--accent);color:var(--accent);font-weight:650}.tools{display:flex;align-items:end;justify-content:space-between;gap:1.5rem;margin-bottom:1rem}.search{display:grid;width:min(100%,25rem);gap:.35rem;color:var(--muted);font-size:.76rem}.search input{min-height:44px;width:100%;padding:.65rem .75rem;border:1px solid var(--line);border-radius:0;background:var(--surface);color:var(--ink);font-size:.9rem}.search input::placeholder{color:var(--muted);opacity:1}.filter-status{margin:0;padding-bottom:.65rem;color:var(--muted);font:.72rem "SFMono-Regular",Consolas,monospace;white-space:nowrap}
+.table-region{overflow-x:auto;background:var(--surface);box-shadow:var(--shadow);scrollbar-color:var(--muted) transparent}table{width:100%;min-width:74rem;border-collapse:collapse;text-align:left}th,td{padding:1rem;border-bottom:1px solid var(--line);vertical-align:top}thead th{padding-block:.8rem;color:var(--muted);font:.66rem/1.4 "SFMono-Regular",Consolas,monospace;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}tbody tr:last-child td{border-bottom:0}tbody tr{transition:background-color 120ms ease}tbody tr:hover{background:var(--hover)}.number{width:3.5rem;color:var(--muted);font:.78rem "SFMono-Regular",Consolas,monospace}.name,.spec{display:block;font-weight:650;line-height:1.4}.name{min-width:12rem}.sub{display:block;min-width:12rem;margin-top:.25rem;color:var(--muted);font-size:.76rem;line-height:1.5}.spec{min-width:12rem;font-size:.86rem;font-weight:500}.status{display:inline-flex;min-width:8rem;align-items:center;gap:.45rem;font-size:.8rem;font-weight:650;line-height:1.45}.status:before{width:.48rem;height:.48rem;flex:none;background:currentColor;content:""}.operational{color:var(--accent)}.awaiting,.missing{color:var(--warning)}.deceased{color:var(--muted)}.department{display:block;min-width:10rem;font-size:.8rem;line-height:1.5}details{min-width:8rem}summary{display:flex;min-height:44px;align-items:center;color:var(--accent);cursor:pointer;font-size:.78rem;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.3em}details p{min-width:20rem;max-width:32rem;margin:.35rem 0 .5rem;color:var(--muted);font-size:.8rem;line-height:1.65}.table-note{margin:.85rem 0 0;color:var(--muted);font-size:.78rem}.empty{margin:1rem 0 0;padding:1.5rem;border:1px solid var(--line);color:var(--muted)}.storage{display:grid;grid-template-columns:minmax(12rem,.45fr) 1fr;gap:2rem;margin-top:2rem;padding:1.5rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.storage h3{margin:0;font:500 1.35rem "Iowan Old Style",Georgia,serif}.storage p{margin:0;color:var(--muted);font-size:.86rem}
+.evidence,.method,.awards{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(2rem,7vw,7rem);margin-top:clamp(4rem,9vw,8rem);padding-top:2rem;border-top:1px solid var(--line)}.evidence h2,.method h2,.awards h2{max-width:13ch;font-size:clamp(2rem,4vw,3.5rem)}.intro{margin-bottom:2rem}.results,.method dl,.award-list{margin:0}.results>div,.method dl>div{display:grid;grid-template-columns:minmax(9rem,.45fr) 1fr;gap:1.5rem;padding:.9rem 0;border-top:1px solid var(--line)}.results dt,.method dt{font-size:.84rem;font-weight:650}.results dd,.method dd{margin:0;color:var(--muted);font-size:.84rem}.results dd{color:var(--ink);font-family:"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}.scope{margin:1rem 0 0;color:var(--muted);font-size:.78rem}.award-list{padding:0;list-style:none}.award-list li{display:grid;grid-template-columns:minmax(11rem,.55fr) 1fr;gap:1.5rem;padding:.9rem 0;border-top:1px solid var(--line);font-size:.84rem}.award-list span{color:var(--muted)}
+.closing{margin-top:clamp(4rem,9vw,8rem);padding:clamp(3rem,7vw,6rem) 0;border-top:2px solid var(--ink)}.closing p{max-width:23ch;margin:0;font:clamp(2rem,4.5vw,4rem)/1.15 "Iowan Old Style",Georgia,serif;letter-spacing:-.03em}.closing strong{color:var(--accent);font-weight:500;font-style:italic}footer{display:flex;min-height:6rem;align-items:center;justify-content:space-between;gap:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.76rem}footer p{margin:0}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:64rem){.section-heading{align-items:start;flex-direction:column;gap:1rem}.filters{justify-content:flex-start}}
+@media(max-width:50rem){.masthead,.evidence,.method,.awards{grid-template-columns:1fr}.masthead{align-items:start;gap:2rem}h1{max-width:14ch}.standfirst{max-width:38rem}.evidence,.method,.awards{gap:2rem}.storage{grid-template-columns:1fr;gap:.75rem}}
+@media(max-width:34rem){.shell{width:min(100% - 1.25rem,80rem)}.utility{align-items:flex-start;padding-block:.75rem}.utility>span{max-width:12rem}.utility-actions>span{display:none}.masthead{padding-top:3rem}h1{font-size:clamp(2.75rem,13.5vw,4.3rem)}.census{grid-template-columns:repeat(2,1fr)}.census>div:nth-child(3){padding-left:0;border-left:0}.census>div:nth-child(n+3){border-top:1px solid var(--line)}.tools{align-items:start;flex-direction:column;gap:.5rem}.search{width:100%}.filter-status{padding:0}.results>div,.method dl>div,.award-list li{grid-template-columns:1fr;gap:.3rem}footer{align-items:flex-start;flex-direction:column;justify-content:center;gap:.35rem;padding-block:1.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}tbody tr{transition:none}}
+@media print{:root,:root[data-theme="dark"]{--paper:#fff;--surface:#fff;--ink:#000;--muted:#333;--line:#bbb;--accent:#000}.theme,.filters,.tools,.skip{display:none}.shell{width:100%}.masthead{padding-block:2rem}.table-region{overflow:visible}table{min-width:0;font-size:9pt}details p{min-width:0}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#standings">Skip to standings</a>
-  <div class="page-shell">
-    <header>
-      <div class="utility-bar">
-        <span>Unsolicited Benchmark Series · No. 01</span>
-        <button class="theme-toggle" id="theme-toggle" type="button">Dark</button>
-      </div>
-      <div class="masthead">
-        <h1>Computers That Were <span>Minding Their Own Business</span></h1>
-        <div class="standfirst">
-          <p class="lede">A completely unscientific ranking of machines that asked for nothing, received nothing, and would like to keep it that way.</p>
-          <p class="disclosure">Every entrant and result is fictional. No computers were benchmarked, monitored, or asked to install an agent.</p>
-        </div>
-      </div>
-    </header>
-
-    <main>
-      <section class="standings" id="standings" aria-labelledby="standings-title">
-        <div class="section-heading">
-          <div>
-            <p class="kicker">Season 01 · Current standings</p>
-            <h2 id="standings-title">The undisturbed</h2>
-          </div>
-          <div class="sort-control" role="group" aria-label="Sort leaderboard">
-            <span class="sort-label">Sort by</span>
-            <button class="sort-button" type="button" data-sort="score" aria-pressed="true">Serenity</button>
-            <button class="sort-button" type="button" data-sort="hours" aria-pressed="false">Time alone</button>
-            <button class="sort-button" type="button" data-sort="interruptions" aria-pressed="false">Interruptions</button>
-          </div>
-        </div>
-        <p class="sr-only" id="sort-status" aria-live="polite"></p>
-        <div class="table-region" role="region" aria-label="Leaderboard. Scroll horizontally on small screens." tabindex="0">
-          <table>
-            <caption class="sr-only">Fictional computers ranked by serenity score, time left alone, and unsolicited interruptions.</caption>
-            <thead>
-              <tr>
-                <th class="rank" scope="col">Rank</th>
-                <th scope="col">Computer</th>
-                <th class="numeric" scope="col" data-column="hours" aria-sort="none">Time alone</th>
-                <th class="numeric" scope="col" data-column="interruptions" aria-sort="none">Interruptions</th>
-                <th scope="col">Observed behavior</th>
-                <th class="numeric" scope="col" data-column="score" aria-sort="descending">Serenity</th>
-              </tr>
-            </thead>
-            <tbody id="leaderboard-body">
-              <tr class="leader" data-score="99.4" data-hours="1284" data-interruptions="0" data-name="The library terminal">
-                <td class="rank">01</td>
-                <td><span class="computer-name">The library terminal</span><span class="computer-note">Basement · Beside the atlases</span></td>
-                <td class="numeric">1,284 h</td>
-                <td class="numeric">0</td>
-                <td class="behavior">Silent, out of respect for the atlases.</td>
-                <td class="numeric score">99.4</td>
-              </tr>
-              <tr data-score="97.8" data-hours="612" data-interruptions="0" data-name="A ThinkPad named Moss">
-                <td class="rank">02</td>
-                <td><span class="computer-name">A ThinkPad named Moss</span><span class="computer-note">Under a linen napkin</span></td>
-                <td class="numeric">612 h</td>
-                <td class="numeric">0</td>
-                <td class="behavior">Woke once. Thought better of it.</td>
-                <td class="numeric score">97.8</td>
-              </tr>
-              <tr data-score="96.1" data-hours="2906" data-interruptions="1" data-name="The hallway cupboard Pi">
-                <td class="rank">03</td>
-                <td><span class="computer-name">The hallway cupboard Pi</span><span class="computer-note">Behind the spare light bulbs</span></td>
-                <td class="numeric">2,906 h</td>
-                <td class="numeric">1</td>
-                <td class="behavior">One thoughtful blink per minute.</td>
-                <td class="numeric score">96.1</td>
-              </tr>
-              <tr data-score="91.7" data-hours="388" data-interruptions="2" data-name="The family desktop">
-                <td class="rank">04</td>
-                <td><span class="computer-name">The family desktop</span><span class="computer-note">Everyone has a laptop now</span></td>
-                <td class="numeric">388 h</td>
-                <td class="numeric">2</td>
-                <td class="behavior">Still displaying the same spreadsheet.</td>
-                <td class="numeric score">91.7</td>
-              </tr>
-              <tr data-score="84.2" data-hours="73" data-interruptions="7" data-name="Build server 04">
-                <td class="rank">05</td>
-                <td><span class="computer-name">Build server 04</span><span class="computer-note">Gainfully employed, technically</span></td>
-                <td class="numeric">73 h</td>
-                <td class="numeric">7</td>
-                <td class="behavior">Fans spin up when it hears footsteps.</td>
-                <td class="numeric score">84.2</td>
-              </tr>
-              <tr data-score="76.5" data-hours="51" data-interruptions="12" data-name="Laptop in a hotel safe">
-                <td class="rank">06</td>
-                <td><span class="computer-name">Laptop in a hotel safe</span><span class="computer-note">The do-not-disturb sign was respected</span></td>
-                <td class="numeric">51 h</td>
-                <td class="numeric">12</td>
-                <td class="behavior">Warm, but emotionally unavailable.</td>
-                <td class="numeric score">76.5</td>
-              </tr>
-              <tr data-score="62.0" data-hours="19" data-interruptions="31" data-name="The printer's other computer">
-                <td class="rank">07</td>
-                <td><span class="computer-name">The printer’s other computer</span><span class="computer-note">It has seen things</span></td>
-                <td class="numeric">19 h</td>
-                <td class="numeric">31</td>
-                <td class="behavior">Plays a short drum solo at 3 a.m.</td>
-                <td class="numeric score">62.0</td>
-              </tr>
-              <tr data-score="48.9" data-hours="6" data-interruptions="44" data-name="The gaming PC, lights off">
-                <td class="rank">08</td>
-                <td><span class="computer-name">The gaming PC, lights off</span><span class="computer-note">Nobody knows how</span></td>
-                <td class="numeric">6 h</td>
-                <td class="numeric">44</td>
-                <td class="behavior">Coil whine with something to prove.</td>
-                <td class="numeric score">48.9</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-note">Higher serenity is better. All figures are fictional, not telemetry. <a href="#method">Read the extremely relaxed method.</a></p>
-      </section>
-
-      <section class="method" id="method" aria-labelledby="method-title">
-        <div>
-          <p class="kicker">Methodology</p>
-          <h2 id="method-title">A very serious study of being left alone.</h2>
-        </div>
-        <div>
-          <p class="method-intro">A computer is doing well when nothing happens. Points are awarded for elapsed quiet and deducted for unsolicited fan activity, update dialogs, and other bids for attention.</p>
-          <dl>
-            <div>
-              <dt>Time left alone</dt>
-              <dd>Fictional elapsed hours since a person last needed something.</dd>
-            </div>
-            <div>
-              <dt>Interruptions</dt>
-              <dd>Fictional count of unprompted reboots, notifications, fan concerts, and mysterious USB activity.</dd>
-            </div>
-            <div>
-              <dt>Serenity</dt>
-              <dd>Fictional editorial score out of 100. It is not a measurement, a model output, or a reason to buy anything.</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <p>No computers were disturbed in the making of this leaderboard.</p>
-      <a href="https://github.com/archpc/computers-minding-their-own-business">View the source</a>
-    </footer>
+<a class="skip" href="#register">Skip to hardware register</a>
+<div class="shell">
+<header>
+  <div class="utility"><span>Institute for Involuntary Computing Research</span><div class="utility-actions"><span>Revision December 12, 2026</span><button class="theme" id="theme-toggle" type="button">Dark</button></div></div>
+  <div class="masthead">
+    <div><p class="kicker">Institutional Hardware Register · No. 01</p><h1>Computers That Were <span>Minding Their Own Business</span></h1></div>
+    <div class="standfirst"><p class="motto">“It worked perfectly fine until Sein found it.”</p><p class="mission">An independent, privately operated computing research institution dedicated to extracting computational performance from hardware regardless of age, architecture, intended purpose, manufacturer support, economic viability, or willingness to participate.</p><p class="disclosure">Confirmed hardware, owner recollections, reference specifications, inferred configurations, and missing assets remain distinct. No synthetic benchmark scores. Manufacturer end-of-life declarations are treated as advisory.</p></div>
   </div>
-
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const themeButton = document.getElementById("theme-toggle");
-      const themeMeta = document.querySelector('meta[name="theme-color"]');
-      const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-
-      function activeTheme() {
-        return root.dataset.theme || (systemDark.matches ? "dark" : "light");
-      }
-
-      function updateThemeControl() {
-        const next = activeTheme() === "dark" ? "light" : "dark";
-        themeButton.textContent = next === "dark" ? "Dark" : "Light";
-        themeButton.setAttribute("aria-label", `Switch to ${next} theme`);
-        themeMeta.content = activeTheme() === "dark" ? "#151713" : "#f3f0e7";
-      }
-
-      themeButton.addEventListener("click", () => {
-        const next = activeTheme() === "dark" ? "light" : "dark";
-        root.dataset.theme = next;
-        try {
-          localStorage.setItem("quiet-computers-theme", next);
-        } catch (_) {}
-        updateThemeControl();
-      });
-
-      systemDark.addEventListener("change", updateThemeControl);
-      updateThemeControl();
-
-      const body = document.getElementById("leaderboard-body");
-      const buttons = [...document.querySelectorAll("[data-sort]")];
-      const status = document.getElementById("sort-status");
-      const columns = [...document.querySelectorAll("[data-column]")];
-      const labels = {
-        score: "serenity, highest first",
-        hours: "time left alone, longest first",
-        interruptions: "interruptions, fewest first"
-      };
-
-      buttons.forEach((button) => {
-        button.addEventListener("click", () => {
-          const key = button.dataset.sort;
-          const rows = [...body.querySelectorAll("tr")];
-
-          rows.sort((a, b) => {
-            const direction = key === "interruptions" ? 1 : -1;
-            const difference = (Number(a.dataset[key]) - Number(b.dataset[key])) * direction;
-            return difference || a.dataset.name.localeCompare(b.dataset.name);
-          });
-
-          rows.forEach((row, index) => {
-            row.classList.toggle("leader", index === 0);
-            row.querySelector(".rank").textContent = String(index + 1).padStart(2, "0");
-            body.appendChild(row);
-          });
-
-          buttons.forEach((item) => {
-            item.setAttribute("aria-pressed", String(item === button));
-          });
-
-          columns.forEach((column) => {
-            column.setAttribute(
-              "aria-sort",
-              column.dataset.column === key
-                ? (key === "interruptions" ? "ascending" : "descending")
-                : "none"
-            );
-          });
-
-          status.textContent = `Standings sorted by ${labels[key]}.`;
-        });
-      });
-    })();
-  </script>
+</header>
+<main>
+<section class="census" aria-label="Current institutional census">
+  <div><strong>13</strong><span>Individually registered machines</span></div><div><strong>4</strong><span>Confirmed operational</span></div><div><strong>8</strong><span>Unverified, historical, or missing</span></div><div><strong>1</strong><span>Confirmed fatality</span></div>
+</section>
+<section class="register" id="register" aria-labelledby="register-title">
+  <div class="section-heading"><div><p class="kicker">Current institutional census</p><h2 id="register-title">The hardware register</h2></div>
+    <div class="filters" role="group" aria-label="Filter hardware by condition"><button class="filter" data-filter="all" aria-pressed="true">All 13</button><button class="filter" data-filter="operational" aria-pressed="false">Operational 4</button><button class="filter" data-filter="awaiting" aria-pressed="false">Awaiting verification 5</button><button class="filter" data-filter="missing" aria-pressed="false">Missing 3</button><button class="filter" data-filter="deceased" aria-pressed="false">Deceased 1</button></div>
+  </div>
+  <div class="tools"><label class="search">Find a machine<input id="register-search" type="search" placeholder="Wii, PowerPC, FreeBSD, Xserve…" autocomplete="off"></label><p class="filter-status" id="filter-status" aria-live="polite">Showing 13 of 13 records.</p></div>
+  <div class="table-region" role="region" aria-label="Institutional hardware register. Scroll horizontally on small screens." tabindex="0"><table><caption class="sr">Thirteen registered computers in source-register order, not ranked by performance. Select Details for provenance and institutional notes.</caption><thead><tr><th class="number" scope="col">No.</th><th scope="col">Machine</th><th scope="col">Processor / architecture</th><th scope="col">Memory / storage</th><th scope="col">Condition</th><th scope="col">Department</th><th scope="col">Record</th></tr></thead><tbody id="register-body"></tbody></table></div>
+  <p class="empty" id="empty" hidden>No machines match this filter.</p>
+  <p class="table-note">Register order, not performance rank. Unknown means unknown. Missing and deceased machines are excluded from available compute capacity.</p>
+  <noscript><p class="empty">JavaScript is required to render the register. The source inventory remains available in the project repository.</p></noscript>
+</section>
+<aside class="storage"><h3>Uncatalogued storage assets</h3><p>Not included in the 13-machine census. Quantity, hardware, architectures, and condition remain unknown. Locate and document existing assets before acquiring more. Personal and historically significant contents take precedence over benchmark convenience.</p></aside>
+<section class="evidence" aria-labelledby="evidence-title"><div><p class="kicker">Measured evidence</p><h2 id="evidence-title">One result. Its actual scope.</h2></div><div><p class="intro">This revision records one benchmark series. It belongs to Lando2 and has not been normalized into a cross-machine score.</p><dl class="results"><div><dt>Workload</dt><dd>Native FreeBSD build characterization</dd></div><div><dt>Completed trials</dt><dd>15 replay trials</dd></div><div><dt>Fastest mean configuration</dt><dd>8 jobs</dd></div><div><dt>Mean wall time</dt><dd>509.0 seconds</dd></div><div><dt>Mean processor package energy</dt><dd>5,112.7 joules</dd></div><div><dt>Speedup vs. single-job mean</dt><dd>2.82×</dd></div></dl><p class="scope">These results apply to the specific measured workload and configuration. They are not universal performance claims.</p></div></section>
+<section class="method" aria-labelledby="method-title"><div><p class="kicker">Experimental integrity</p><h2 id="method-title">Unknown is a valid result.</h2></div><div><p class="intro">Do not require every machine to execute every workload. Unsupported workloads, insufficient memory, unavailable toolchains, and absent software execution capabilities are valid experimental findings.</p><dl><div><dt>Evidence stays labeled</dt><dd>Physical inspection and live enumeration outrank recollection and reference specifications.</dd></div><div><dt>Comparisons stay honest</dt><dd>No fabricated scores for materially different workloads. Emulator and physical-hardware results remain distinct.</dd></div><div><dt>Correctness comes first</dt><dd>A faster incorrect result is a failed result. Preserve raw results, failed runs, limitations, and original artifacts.</dd></div><div><dt>Preservation comes first</dt><dd>Do not erase personal history for benchmark convenience. Experimental mechanisms do not become standing infrastructure without separate justification.</dd></div></dl></div></section>
+<section class="awards" aria-labelledby="awards-title"><div><p class="kicker">Current citations</p><h2 id="awards-title">Management has already decided some things.</h2></div><ul class="award-list"><li><strong>The Honk Award</strong><span>Honk · Current recipient</span></li><li><strong>Lando2 Distinguished Labor Cross</strong><span>Lando2 · Presumptive recipient</span></li><li><strong>Acoustic Excellence</strong><span>Xserve 2008 · Presumptive recipient</span></li><li><strong>Missing Asset Medal</strong><span>Xeon W-3175X · Presumptive recipient</span></li><li><strong>Architectural Identity Crisis</strong><span>Mystery Dell · Presumptive recipient</span></li></ul></section>
+<section class="closing"><p>They were fine.<br>They were retired.<br>Some of them were never computers in the conventional sense.<br><strong>Then Sein remembered them.</strong></p></section>
+</main>
+<footer><p>Founder: Sein · Executive Director: Honk · Executive Assistant: Hermes</p><a href="https://github.com/archpc/computers-minding-their-own-business">View the source</a></footer>
+</div>
+<script>
+const machines = [
+{status:"operational",name:"Honk",model:"Apple MacBook Pro · Mac17,9",cpu:"Apple M5 Pro · AArch64",spec:"Primary personal workstation",memory:"48 GB unified memory",storage:"T-FORCE G50 4 TB external SSD",condition:"Operational",os:"macOS 27.2.1, last recorded",department:"Executive Administration",note:"Central Hermes orchestration host, experimental toolchain platform, and management’s preferred way of assigning work to less capable machines. Current assignment: chilling. Current recipient of The Honk Award for greatest computational capacity relative to actual work assigned."},
+{status:"operational",name:"Apple M4 Mac mini",model:"Secondary Apple Silicon host",cpu:"Apple M4 · AArch64",spec:"Native ARM64 execution",memory:"Memory unconfirmed",storage:"Storage unconfirmed",condition:"Operational",os:"macOS",department:"Deputy Administration and Build Services",note:"Remote compilation, repository mirroring, independent validation, and comparative architecture experiments. Known project mirrors and workspaces include DAISY, Hermes, and Ladybird."},
+{status:"operational",name:"Lando2",model:"Lenovo ThinkPad L590",cpu:"Intel Core i5-8265U · Whiskey Lake · x86-64",spec:"4 cores / 8 threads · 1.6 GHz base",memory:"8 GB · ZFS",storage:"Locally compiled FreeBSD system",condition:"Operational",os:"FreeBSD 15.2-RC2, locally compiled",department:"Compulsory Compilation and FreeBSD Research",note:"Approximately six days of sustained computational labor, including hardware-specialized operating system and compiler experiments. Employee consent not obtained. Retirement eligibility suspended. See the measured result below."},
+{status:"operational",name:"Nintendo Wii",model:"Seventh-generation game console",cpu:"IBM Broadway · 32-bit big-endian PowerPC",spec:"729 MHz · 256 KiB L2",memory:"88 MiB: 24 MiB MEM1 + 64 MiB MEM2",storage:"Storage configuration unconfirmed",condition:"Linux boot confirmed",os:"Custom minimal LFS-based system",department:"Embedded PowerPC Research",note:"Linux boot confirmed on physical hardware December 12, 2026. Available memory, kernel configuration, storage, and complete package manifest remain to be established. Original purpose: entertainment."},
+{status:"awaiting",name:"Raspberry Pi 2 Model B",model:"Board revision unconfirmed",cpu:"Broadcom BCM2836 or BCM2837",spec:"ARMv7-A or ARMv8-A · 4 cores, revision dependent",memory:"1 GB",storage:"microSD",condition:"Owned; condition unverified",os:"Operating system unconfirmed",department:"Embedded ARM Research",note:"Awaiting retrieval, hardware identification, and boot testing. Establish the board revision before assuming 64-bit execution capability. Institutional value: high. Likelihood of being left alone: low."},
+{status:"awaiting",name:"PC Engines APU2",model:"Exact board variant unconfirmed",cpu:"AMD GX-412TC · Jaguar · x86-64",spec:"4 cores / 4 threads · 1 GHz · Passive cooling",memory:"Installed configuration unconfirmed",storage:"Storage unconfirmed · Firmware typically coreboot",condition:"Owned; condition unverified",os:"FreeBSD and Linux research candidate",department:"Network Infrastructure Veterans Affairs",note:"A practical embedded networking platform from a discontinued product line. Owner affection: substantial. Retirement status: under review."},
+{status:"awaiting",name:"Apple Xserve, Early 2008",model:"Xserve2,1 · 1U rackmount",cpu:"Intel Xeon 5400 series · Penryn / Harpertown",spec:"x86-64 · Installed CPU configuration unconfirmed",memory:"Installed memory unconfirmed",storage:"DDR2 ECC FB-DIMMs · 3 drive bays",condition:"Presumed retired; unverified",os:"Operating system unconfirmed",department:"Enterprise Computing and Acoustic Warfare",note:"Peaceful retirement recalled upon retrieval. Secondary functions: residential heating and industrial noise generation. Presumptive recipient of the Acoustic Excellence Award."},
+{status:"deceased",name:"Apple Xserve, Early 2009",model:"Xserve3,1",cpu:"Intel Xeon 5500 series · Nehalem",spec:"x86-64 · Configuration unknown",memory:"Memory unknown",storage:"Cause of failure unknown",condition:"Deceased",os:"Service record closed",department:"Memorial Affairs",note:"Previously owned by Sein. Excluded from available compute capacity. Whether the remains are still in storage is unknown. Rest in peace."},
+{status:"awaiting",name:"Apple iMac, 24-inch Intel",model:"Model identifier and year unknown",cpu:"Likely Intel Core 2 Duo",spec:"Likely x86-64 · Identification required",memory:"Memory unknown",storage:"Storage, graphics, and firmware unknown",condition:"Owned; presumed in storage",os:"Operating system unknown",department:"Legacy Workstation Research",note:"Owner recalls macOS support ending around High Sierra; this does not conclusively identify the machine. Identify model, CPU, chipset, EFI, GPU, and storage. Preserve existing personal data."},
+{status:"awaiting",name:"Craig MP3 player",model:"Portable player · Early 2010s · Model unknown",cpu:"Processor and architecture unknown",spec:"No architecture assumed without evidence",memory:"Memory unknown",storage:"Storage and firmware unknown",condition:"Owned; condition unverified",os:"Custom software feasibility unknown",department:"Silicon Archaeology",note:"Begin with nondestructive PCB and SoC identification. Preserve firmware and personal contents. Running Linux is not required for success."},
+{status:"missing",name:"Random AOBI server",model:"Unidentified server · Manufacturer unknown",cpu:"Processor and architecture unknown",spec:"Core count and configuration unknown",memory:"Memory unknown",storage:"Storage, firmware, and OS unknown",condition:"Whereabouts unverified",os:"Operational condition unknown",department:"Unclassified Acquisitions",note:"Owner recalls a random server from AOBI. Establish whereabouts and identity before assessing research potential. Do not conflate this machine with the Xeon W-3175X workstation/server."},
+{status:"missing",name:"Mystery Dell desktop",model:"Model and service tag unknown",cpu:"Architecture disputed · Schrödinger’s x86",spec:"Firmware, kernel, and userspace architecture unknown",memory:"Memory unknown",storage:"Storage unknown · Previously Linux",condition:"Whereabouts unverified",os:"Operational condition unknown",department:"Architectural Ambiguity",note:"Linux reportedly could not consistently determine whether the machine was 32-bit or 64-bit. Establish CPUID, long mode, firmware, kernel, and userspace architecture before assigning work. Presumptive Architectural Identity Crisis Award recipient."},
+{status:"missing",name:"Intel Xeon W-3175X workstation/server",model:"Possibly Supermicro · Unconfirmed",cpu:"Intel Xeon W-3175X · Skylake-SP · x86-64",spec:"28 cores / 56 threads · 3.1 GHz base",memory:"256 GB DDR4 according to owner",storage:"Approximately 8 SATA SSDs · Capacity unverified",condition:"Possibly in storage",os:"Operational condition unknown",department:"Missing Assets / High-Performance Computing",note:"Owner-recalled Noctua cooling and approximately 8 TB raw storage, both unverified. Do not count as available compute until located and inspected. Preserve existing storage contents. Presumptive Missing Asset Medal recipient."}
+];
+const body = document.getElementById("register-body");
+body.innerHTML = machines.map((m,i) => `<tr data-status="${m.status}"><td class="number">${String(i+1).padStart(2,"0")}</td><td><span class="name">${m.name}</span><span class="sub">${m.model}</span></td><td><span class="spec">${m.cpu}</span><span class="sub">${m.spec}</span></td><td><span class="spec">${m.memory}</span><span class="sub">${m.storage}</span></td><td><span class="status ${m.status}">${m.condition}</span><span class="sub">${m.os}</span></td><td><span class="department">${m.department}</span></td><td><details><summary>Details</summary><p>${m.note}</p></details></td></tr>`).join("");
+const buttons = [...document.querySelectorAll("[data-filter]")], rows = [...body.rows], search = document.getElementById("register-search"), count = document.getElementById("filter-status"), empty = document.getElementById("empty");
+let active = "all";
+function update(){const q=search.value.trim().toLowerCase();let shown=0;rows.forEach(r=>{const visible=(active==="all"||r.dataset.status===active)&&(!q||r.textContent.toLowerCase().includes(q));r.hidden=!visible;if(visible)shown++;});count.textContent=`Showing ${shown} of 13 records.`;empty.hidden=shown!==0;}
+buttons.forEach(b=>b.addEventListener("click",()=>{active=b.dataset.filter;buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));update();}));
+search.addEventListener("input",update);
+const root=document.documentElement,themeButton=document.getElementById("theme-toggle"),meta=document.querySelector('meta[name="theme-color"]'),system=matchMedia("(prefers-color-scheme: dark)");
+function currentTheme(){return root.dataset.theme||(system.matches?"dark":"light");}
+function updateTheme(){const next=currentTheme()==="dark"?"light":"dark";themeButton.textContent=next==="dark"?"Dark":"Light";themeButton.setAttribute("aria-label",`Switch to ${next} theme`);meta.content=currentTheme()==="dark"?"#151713":"#f3f0e7";}
+themeButton.addEventListener("click",()=>{const next=currentTheme()==="dark"?"light":"dark";root.dataset.theme=next;try{localStorage.setItem("quiet-computers-theme",next);}catch(_){}updateTheme();});
+system.addEventListener("change",updateTheme);updateTheme();
+</script>
 </body>
 </html>
