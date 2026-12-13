@@ -1,0 +1,6 @@
+
+.cover-art>.hero-raster{padding:0 0 2.7rem;background:#070703}
+.cover-art .gonzo-note{bottom:4rem}
+.galt-insert{grid-column:1/-1}
+.galt-insert img{aspect-ratio:16/9;object-fit:contain;background:#020508;max-height:36rem}
+@media(max-width:32rem){.cover-art>.hero-raster{padding-bottom:3.8rem}.cover-art .gonzo-note{bottom:4.8rem}}
