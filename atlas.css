@@ -1,6 +1,80 @@
-
-.cover-art>.hero-raster{padding:0 0 2.7rem;background:#070703}
-.cover-art .gonzo-note{bottom:4rem}
-.galt-insert{grid-column:1/-1}
-.galt-insert img{aspect-ratio:16/9;object-fit:contain;background:#020508;max-height:36rem}
-@media(max-width:32rem){.cover-art>.hero-raster{padding-bottom:3.8rem}.cover-art .gonzo-note{bottom:4.8rem}}
+/* Editorial type; artwork and register structure remain their own thing. */
+body { font: 1rem/1.55 system-ui, sans-serif; }
+.cover { min-height: 0; }
+.cover-top, .cover-bottom, .cover-kicker, .section-tab,
+.cover-art figcaption, .art-tag, .theme-toggle, .footer-links {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: .83rem;
+}
+.cover-top { grid-template-columns: minmax(0, 1fr) auto auto; }
+.cover-top-middle { text-align: right; }
+.cover-grid { grid-template-columns: minmax(0,1.03fr) minmax(0,.97fr); }
+.cover-copy { padding: clamp(1.5rem,5vw,5rem); }
+.cover-kicker { font-weight: 600; margin: 0 0 1rem; }
+.cover-copy h1 {
+  max-width: 15ch;
+  font: 400 clamp(2.35rem,4.55vw,4.6rem)/1.04 Georgia,serif;
+  letter-spacing: -.034em;
+  text-transform: none;
+}
+.cover-deck { max-width: 38ch; font-size: 1rem; line-height: 1.55; margin: 1.1rem 0 .9rem; }
+.cover-index {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  font-weight: 650;
+}
+.cover-art { min-height: 0; display: grid; align-content: center; background: #0a0904; color: #f6edce; }
+.cover-art > .hero-raster {
+  position: static;
+  display: block;
+  width: 100%;
+  height: clamp(27rem,53vw,46rem);
+  padding: 0;
+  object-fit: contain;
+  background: #0a0904;
+}
+.cover-art figcaption { position: static; color: inherit; background: #0a0904; border-top: 1px solid #77715e; }
+.art-tag { color: inherit; background: #0a0904; padding: .5rem .7rem; }
+.cover-bottom { grid-template-columns: 1fr 1fr 1fr; align-items: start; }
+.cover-motto { text-align: right; }
+.section-tab { font-weight: 650; margin-bottom: .7rem; }
+.manifesto h2,.register-heading h2,.section-header h2,.receipt h2,
+.method-title h2,.lost-copy h2,.award-copy h2,.sources-page h1 {
+  font: 400 clamp(1.9rem,3.4vw,3.35rem)/1.12 Georgia,serif;
+  letter-spacing: -.023em;
+  text-transform: none;
+  overflow-wrap: break-word;
+}
+.census strong { font: 500 clamp(1.5rem,3vw,2.5rem)/1 ui-monospace,monospace; font-variant-numeric: tabular-nums; }
+.census span,.ledger-head,.filter,.search-field span,.record-status,.record-dept,
+.receipt-data dt,.method-list h3,.award-list strong {
+  text-transform: none;
+  letter-spacing: normal;
+}
+.census span,.ledger-head,.filter,.search-field span { font-size: .82rem; }
+.record-name { font: 600 1.05rem/1.25 system-ui,sans-serif; }
+.record-spec,.receipt-data dd { font-family: ui-monospace,monospace; font-variant-numeric: tabular-nums; }
+.receipt { transform: none; box-shadow: 5px 5px 0 var(--ink); }
+.receipt-qualifier { margin: 0 0 .9rem; font-size: .85rem; }
+.myth-plate figcaption strong { font: 400 clamp(1.25rem,2.5vw,1.7rem)/1.18 Georgia,serif; }
+.myth-plate figcaption span { text-transform: none; letter-spacing: normal; font-size: .82rem; }
+.galt-insert { grid-column: 1/-1; }
+.galt-insert img { aspect-ratio: 16/9; object-fit: contain; background: #020508; max-height: 36rem; }
+.footer-creed { font: 1.04rem/1.45 Georgia,serif; margin-top: .7rem; text-align: left; }
+@media (max-width:52rem) {
+  .cover-top { grid-template-columns: minmax(0,1fr) auto; gap: .6rem; padding: .45rem .85rem; }
+  .cover-top > span:first-child { max-width: none; }
+  .theme-toggle { justify-self: end; }
+  .cover-grid,.cover-bottom { grid-template-columns: minmax(0,1fr); }
+  .cover-copy { padding: 1.55rem 1rem 1.2rem; }
+  .cover-copy h1 { max-width: 18ch; font-size: clamp(2rem,8.5vw,3.4rem); }
+  .cover-art > .hero-raster { height: auto; max-height: 64svh; }
+  .cover-motto { text-align: left; }
+  .record summary { grid-template-columns: 2rem 2.3rem minmax(0,1fr) 1.25rem; }
+  .record-detail,.receipt-data,.method-grid { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
