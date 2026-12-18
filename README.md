@@ -6,7 +6,7 @@ Live site: https://archpc.github.io/computers-minding-their-own-business/
 
 This dependency-free static site is an institutional hardware register wearing the visual language of an impossible classical research publication. It is not a performance leaderboard. No synthetic scores are generated, and source order is not a ranking.
 
-The register contains the owner-supplied inventory: 12 individually catalogued machines, four recorded operational (not a live availability check), one confirmed deceased, five awaiting verification or repair, and two missing or inaccessible. The December 17 asset audit reconciled the former AOBI and Mystery Dell entries as one device and superseded the earlier Xeon W-3175X identification with w9-3475X. The register is a curated exhibit, not a complete infrastructure inventory. Confirmed hardware, owner recollection, reference specifications, inference, and missing assets remain distinct states. Uncatalogued storage assets are excluded from the census. Lando2’s FreeBSD build result is reported only within its original workload and configuration; the historical benchmark host (FreeBSD 14.4-RELEASE-p13) is distinguished from the 15.2-RC2 build source tree and from the owner-supplied current OS entry.
+The register contains the owner-supplied inventory: 15 individually catalogued machines, four recorded operational (not a live availability check), one confirmed deceased, six awaiting verification or repair, two historical, and two missing or inaccessible. The December 17 asset audit reconciled the former AOBI and Mystery Dell entries as one device and superseded the earlier Xeon W-3175X identification with w9-3475X. The register is a curated exhibit, not a complete infrastructure inventory. Confirmed hardware, owner recollection, reference specifications, inference, and missing assets remain distinct states. Uncatalogued storage assets are excluded from the census. Lando2’s FreeBSD build result is reported only within its original workload and configuration; the historical benchmark host (FreeBSD 14.4-RELEASE-p13) is distinguished from the 15.2-RC2 build source tree and from the owner-supplied current OS entry.
 
 ## Visual direction
 
@@ -34,7 +34,7 @@ No package manager, build step, runtime service, database, or external request i
 
 Target: **WCAG 2.2 Level AA**.
 
-The site includes a skip link, semantic landmarks and headings, native disclosure controls, labeled search and filter groups, an `aria-live` result count, visible dual-color focus indicators, non-color status labels, meaningful image alternatives, reduced-motion handling, and mobile reflow. It is designed to remain usable at 320 CSS pixels and with text resized to 200%. A complete static no-JavaScript fallback renders all 12 records when scripting is unavailable.
+The site includes a skip link, semantic landmarks and headings, native disclosure controls, labeled search and filter groups, an `aria-live` result count, visible dual-color focus indicators, non-color status labels, meaningful image alternatives, reduced-motion handling, and mobile reflow. It is designed to remain usable at 320 CSS pixels and with text resized to 200%. A complete static no-JavaScript fallback renders all 15 records when scripting is unavailable.
 
 Historical verification performed during earlier development (before the December 18 reconciliation; not a new certification):
 

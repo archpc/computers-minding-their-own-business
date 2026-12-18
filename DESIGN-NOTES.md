@@ -29,7 +29,7 @@ The intended visual territory is John Galt's print-like, diagrammatic illustrati
 - Keep storage and private infrastructure details out of the public exhibit unless intentionally catalogued.
 - All status labels describe recorded evidence, not real-time availability.
 - Record attribution and permission separately. The existing artwork credit is not a license.
-- Keep the current edition's catalogue scoped to its original subjects. It is not the entire Honk Industries asset register.
+- This edition covers the computers and embedded systems in sections 01 through 05 of the December 17 audit. Historical entries carry no implied availability.
 
 ## Scope of this revision
 
