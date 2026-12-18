@@ -31,6 +31,6 @@ The intended visual territory is John Galt's print-like, diagrammatic illustrati
 - Record attribution and permission separately. The existing artwork credit is not a license.
 - This edition covers the computers and embedded systems in sections 01 through 05 of the December 17 audit. Historical entries carry no implied availability.
 
-## Scope of this revision
+## Volume I
 
-Catalogue reconciliation, static fallback parity, a corrected Xeon exhibit caption and provenance, explicit theme labeling, a small ledger header fix, and documentation. No replacement artwork, major redesign, or claim of fresh WCAG certification.
+The December 18 edition separates the register, nine reports, notices and memorial. It retains existing illustrations and introduces typographic studies for the APU, DeskJet and Framework.

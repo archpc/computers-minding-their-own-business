@@ -20,7 +20,10 @@ The graphic system uses acid yellow, ultramarine, vermilion, bone paper, black i
 
 ## Files
 
-- `index.html` — complete publication and accessible register shell
+- `index.html` — publication index and institutional cover
+- `register.html` — searchable hardware archive and static fallback
+- `notices.html` and `memorial.html` — corrections, awards and Memorial Affairs
+- `edition.css`, `theme.js`, `anchors.js` — publication layout, appearance and legacy links
 - `site.css` — responsive editorial system, light/dark surfaces, reduced-motion and print rules
 - `atlas.css` — editorial typography and plate layout overrides
 - `register-data.js` — owner-supplied inventory, preserving unknowns

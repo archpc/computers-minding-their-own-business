@@ -16,6 +16,7 @@
     "The lost Colossus of Rhodes. Monumental computational capacity, uncertain availability, questionable provenance."
   ];
 
+  const papers = {"11":"<p><a href=\"dell.html\">The question of architecture ↗</a></p>","12":"<p><a href=\"xeon.html\">An inquiry into the whereabouts of 512 GiB of ECC memory ↗</a></p>","15":"<p><a href=\"framework.html\">The ship of Theseus ↗</a></p>","03":"<p><a href=\"lando2.html\">On the limits of willing participation ↗</a></p>","04":"<p><a href=\"wii.html\">The acquisition of fire ↗</a></p>","01":"<p><a href=\"hermes.html\">The invisible hand of management ↗</a></p><p><a href=\"darwin.html\">An unnecessary operating system ↗</a></p>","06":"<p><a href=\"apu.html\">A formerly reliable public servant ↗</a></p>"};
   const list = document.getElementById("register-list");
   const search = document.getElementById("register-search");
   const count = document.getElementById("filter-status");
@@ -44,7 +45,7 @@
     const statusClass = m.status;
     const configRow = m.config ? `<div><dt>Configuration</dt><dd>${m.config}</dd></div>` : "";
     const benchmarkRow = m.benchmarkEnv ? `<div><dt>Historical benchmark environment</dt><dd>${m.benchmarkEnv}</dd></div>` : "";
-    return `<details class="record" data-status="${m.status}" data-search="${`${m.name} ${m.model} ${m.cpu} ${m.spec} ${m.memory} ${m.storage} ${m.condition} ${m.os} ${m.config || ""} ${m.benchmarkEnv || ""} ${m.department} ${m.note} ${m.myth || myths[i]}`.toLowerCase()}">
+    return `<details id="machine-${number}" class="record" data-status="${m.status}" data-search="${`${m.name} ${m.model} ${m.cpu} ${m.spec} ${m.memory} ${m.storage} ${m.condition} ${m.os} ${m.config || ""} ${m.benchmarkEnv || ""} ${m.department} ${m.note} ${m.myth || myths[i]}`.toLowerCase()}">
       <summary>
         <span class="record-no"><span class="visually-hidden">Catalogue number </span>${number}</span>
         <svg class="record-motif" aria-hidden="true"><use href="#motif-${motif}"></use></svg>
@@ -55,7 +56,7 @@
         <span class="record-toggle" aria-hidden="true">+</span>
       </summary>
       <div class="record-detail">
-        <p class="record-note">${m.note}</p>
+        <div><p class="record-note">${m.note}</p>${papers[number] || ""}</div>
         <dl>
           <div><dt>Compute</dt><dd>${m.cpu} · ${m.spec}</dd></div>
           <div><dt>Memory</dt><dd>${m.memory}</dd></div>
@@ -95,26 +96,14 @@
   search.addEventListener("input", update);
   update();
 
-  const root = document.documentElement;
-  const themeButton = document.getElementById("theme-toggle");
-  const meta = document.querySelector('meta[name="theme-color"]');
-  const system = window.matchMedia("(prefers-color-scheme: dark)");
-  const currentTheme = () => root.dataset.theme || (system.matches ? "dark" : "light");
-
-  function updateTheme() {
-    const next = currentTheme() === "dark" ? "light" : "dark";
-    const label = next === "dark" ? "Dark appearance" : "Light appearance";
-    themeButton.textContent = label;
-    themeButton.setAttribute("aria-label", `Switch to ${label.toLowerCase()}`);
-    meta.content = currentTheme() === "dark" ? "#171813" : "#d7e544";
+  function reveal() {
+    const item = records.find(row => '#' + row.id === location.hash);
+    if (!item) return;
+    search.value = '';
+    buttons[0].click();
+    item.open = true;
+    item.scrollIntoView();
   }
-
-  themeButton.addEventListener("click", () => {
-    const next = currentTheme() === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try { localStorage.setItem("iicr-theme", next); } catch (_) {}
-    updateTheme();
-  });
-  system.addEventListener("change", updateTheme);
-  updateTheme();
+  window.addEventListener('hashchange', reveal);
+  reveal();
 })();
