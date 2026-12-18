@@ -10,7 +10,7 @@
     const label = next === "dark" ? "Dark appearance" : "Light appearance";
     themeButton.textContent = label;
     themeButton.setAttribute("aria-label", `Switch to ${label.toLowerCase()}`);
-    meta.content = currentTheme() === "dark" ? "#171813" : "#d7e544";
+    meta.content = currentTheme() === "dark" ? "#171813" : "#f7f0dc";
   }
 
   themeButton.addEventListener("click", () => {

@@ -1,56 +1,7 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The Institute for Involuntary Computing Research: an institutional register of computers, relics, missing assets, and computational mythology.">
-<meta name="theme-color" content="#d7e544">
-<title>Institutional notices · IICR</title>
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="atlas.css">
-<script>
-try { const t=localStorage.getItem("iicr-theme"); if(t==="light"||t==="dark") document.documentElement.dataset.theme=t; } catch(_) {}
-</script>
-<link rel="stylesheet" href="edition.css">
-<noscript><style>.theme-toggle{display:none}</style></noscript></head>
-<body>
-<a class="skip" href="#content">Skip to content</a>
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
-  <defs>
-    <symbol id="motif-honk" viewBox="0 0 64 64"><path d="M4 23c8-12 48-12 56 0M11 23c7-7 35-7 42 0M18 29c6-4 22-4 28 0"/><path d="M32 29v9m-6 0 6 8 6-8M25 52h14M20 57h24"/><path d="m30 38-5 10h7l-3 8 11-13h-7l4-5"/></symbol>
-    <symbol id="motif-macmini" viewBox="0 0 64 64"><path d="M8 43 30 12l5 8-22 31zM14 36l8 8M22 25l8 8"/><path d="M34 34h22v18H34zM40 34v-5h10v5M40 42h10M44 47h2"/><path d="m31 13 5-7 5 7-5 5z"/></symbol>
-    <symbol id="motif-lando2" viewBox="0 0 64 64"><path d="M4 55 55 16M10 59l48-40"/><circle cx="43" cy="17" r="11"/><path d="M43 6v22M32 17h22M35 10l16 14M51 10 35 24"/><path d="M18 44c3-8 7-10 12-8l5 4-6 7-8 3"/><path d="m24 36-2-8 6 5"/></symbol>
-    <symbol id="motif-wii" viewBox="0 0 64 64"><path d="M17 5h30v54H17zM23 11h18M23 48h18M26 53h12"/><path d="M32 18c-7 7-7 12-4 16 2-4 5-4 6-8 4 5 7 8 5 13 5-3 7-9 4-15-2-5-6-7-11-16z"/><path d="M6 59h52"/></symbol>
-    <symbol id="motif-pi" viewBox="0 0 64 64"><rect x="16" y="14" width="32" height="28"/><path d="M24 24h3m10 0h3M24 33h16M24 42v12m16-12v12M16 22H7v12h9M48 22h9v12h-9M24 14V6h16v8"/><circle cx="25.5" cy="24" r="1.5"/><circle cx="38.5" cy="24" r="1.5"/></symbol>
-    <symbol id="motif-apu" viewBox="0 0 64 64"><path d="M8 44h48l-7 11H14zM14 44V31h34l7 13M22 31V18h19v13M18 18h27"/><path d="m38 8-8 10M45 6l4 12M12 57h40"/><path d="M26 23h11M26 27h8"/></symbol>
-    <symbol id="motif-xserve08" viewBox="0 0 64 64"><circle cx="31" cy="14" r="7"/><path d="M24 23c-8 9-9 20-5 34M38 23c8 8 9 20 5 34M24 32l-12 7m30-7 12 7M22 56h20"/><path d="M12 8h40v11H12zM17 13h29M20 19v-3m19 3v-3"/><path d="M4 60h56"/></symbol>
-    <symbol id="motif-xserve09" viewBox="0 0 64 64"><path d="M15 57V19C15 6 49 6 49 19v38M10 57h44M19 57V20c0-8 26-8 26 0v37"/><path d="m34 12-7 12 8 4-6 12 9 7-4 10M22 27h5m11 9h6M23 42h9"/><path d="M8 61h48"/></symbol>
-    <symbol id="motif-imac" viewBox="0 0 64 64"><rect x="8" y="7" width="48" height="38"/><path d="M24 45v11m16-11v11M16 56h32M13 13h38v26H13z"/><path d="M32 18c-8 0-11 10-5 15 4 3 10 0 8-5-2-4-8-2-6 2 1 3 5 3 6 1"/><path d="M52 21h5M52 27h4"/></symbol>
-    <symbol id="motif-craig" viewBox="0 0 64 64"><rect x="18" y="5" width="28" height="54"/><path d="M24 12h16v13H24zM25 34h3m8 0h3M25 42h3m8 0h3M25 50h12M14 12H7m7 36H7M48 20h9M48 29h7M48 38h9"/><path d="M30 8h4"/></symbol>
-    <symbol id="motif-aobi" viewBox="0 0 64 64"><path d="m8 21 24-12 24 12v32L32 63 8 53zM8 21l24 12 24-12M32 33v30M19 15l25 13"/><path d="M24 42h16M28 48h8M26 9l23 12"/><path d="M47 7h12v12H47z" stroke-dasharray="3 3"/></symbol>
-    <symbol id="motif-dell" viewBox="0 0 64 64"><path d="M10 56h44M16 56V40h32v16M22 40V24h20v16M27 24V10h10v14M22 10h20"/><path d="M32 17v6M28 27h8M28 33h8M20 56l-5 5m34-5 5 5"/><path d="M32 4c-4 4-4 8 0 10 4-2 4-6 0-10z"/></symbol>
-    <symbol id="motif-xeon" viewBox="0 0 64 64"><rect x="17" y="17" width="30" height="30"/><path d="M23 23h18v18H23zM21 17V9m8 8V9m8 8V9m8 8V9M21 55v-8m8 8v-8m8 8v-8m8 8v-8M17 23H9m8 8H9m8 8H9m8 8H9m46-30h8m-8 8h8m-8 8h8m-8 8h8"/><path d="M5 59c8-5 14-5 21 0 7-5 13-5 20 0 6-4 11-4 14-1"/><path d="M27 37h10M32 30v12"/></symbol>
-    <symbol id="glyph-eye" viewBox="0 0 64 64"><path d="M2 32Q32 2 62 32 32 62 2 32Z"/><circle cx="32" cy="32" r="10"/><path d="M32 22V8m0 48V42M22 32H8m48 0H42M25 25l-9-9m24 24 9 9M47 25l9-9M16 47l9-9"/><circle cx="32" cy="32" r="2" fill="currentColor"/></symbol>
-    <symbol id="glyph-bird" viewBox="0 0 64 64"><path d="M6 43c12-2 18-10 21-23l8 9-9 3 13 12-17-3-10 10 1-14-7-4z"/><path d="M27 20 21 9m9 12 4-10M37 37l14 4-15 2"/><circle cx="30" cy="19" r="1.5" fill="currentColor"/></symbol>
-    <symbol id="glyph-arrow" viewBox="0 0 64 64"><path d="M4 46c13-31 28-33 48-26l-2 14 11-1-9 12-2-14c-14-6-25-1-36 17z"/><path d="M11 56 4 46l8-7"/></symbol>
-    <symbol id="glyph-asterisk" viewBox="0 0 64 64"><path d="M32 4v56M4 32h56M12 12l40 40M52 12 12 52M18 5l8 15m20 31 8 15M5 18l15 8m31 20 15 8M5 46l15-8m31-20 15-8M18 59l8-15m20-31 8-15"/></symbol>
-    <symbol id="glyph-column" viewBox="0 0 64 64"><path d="M14 8h36M10 13h44M18 13l4 42M30 13v42M42 13l-4 42M10 55h44M7 60h50"/><path d="m23 23 7 4-4 7m18-8-6 7 7 5M18 44l9 2"/></symbol>
-    <symbol id="ornament-rule" viewBox="0 0 1200 48" preserveAspectRatio="none"><path d="M0 24h90v-14h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h40V10h40v28h90"/><path d="M0 4h1200M0 44h1200" stroke-dasharray="3 9"/><circle cx="600" cy="24" r="12"/><path d="M594 24h12M600 18v12"/></symbol>
-    <symbol id="institutional-seal" viewBox="0 0 160 160"><circle cx="80" cy="80" r="76"/><circle cx="80" cy="80" r="63"/><circle cx="80" cy="80" r="48"/><defs><path id="seal-ring" d="M80,17a63,63 0 1,1-0.1,0"/></defs><text font-family="monospace" font-size="8.5" letter-spacing="1.8" fill="currentColor" stroke="none"><textPath href="#seal-ring">INSTITUTE FOR INVOLUNTARY COMPUTING RESEARCH • UNRETIRED • UNREPENTANT •</textPath></text></defs><path d="M38 102 80 34l42 68zM52 83h56M80 34v68M66 102l14-25 14 25"/><circle cx="80" cy="57" r="7"/><path d="M24 116h112M35 124h90M49 133h62"/></symbol>
-  </defs>
-</svg>
-<div class="page-frame">
-<header class="mast" id="top"><a class="brand" href="index.html">Institute for Involuntary Computing Research<small>Honk Industries · December 2026</small></a><nav><a href="index.html#publications">Research</a><a href="register.html">Register</a><a href="notices.html">Notices</a><a href="memorial.html">Memorial Affairs</a></nav><button class="theme-toggle" id="theme-toggle">Appearance</button></header><main id="content"><article class="bulletin"><p>Office of the registrar · December 2026</p><h1>Institutional notices</h1><h2>Correction to the number of missing computers</h2><p>The server entered under AOBI and the desktop entered under Mystery Dell are the same computer. Its location remains unknown.</p><p>Management considers the investigation successful.</p><a href="dell.html">Read the Dell inquiry →</a><h2>Revised estimate of missing memory</h2><p>The workstation previously believed to contain 256 GB of memory contains 512 GiB. The revised account also identifies four Quadro RTX 8000 graphics cards.</p><a href="xeon.html">Read the amended inventory →</a><h2>Rehabilitation order</h2><p>The 24-inch iMac has a failed hard disk. Its transfer to Memorial Affairs has been declined pending storage replacement and data preservation.</p><a href="register.html#machine-09">View the service record →</a></article><section class="awards" id="awards" aria-labelledby="awards-title">
-  <div class="award-seal"><svg aria-hidden="true"><use href="#institutional-seal"></use></svg></div>
-  <div class="award-copy"><p class="section-tab">06 / Institutional citations</p><h2 id="awards-title">Management has decided some things.</h2><ul class="award-list"><li><svg aria-hidden="true"><use href="#glyph-asterisk"></use></svg><span>The Honk Award</span><strong>Honk · Current recipient</strong></li><li><svg aria-hidden="true"><use href="#glyph-asterisk"></use></svg><span>Lando2 Distinguished Labor Cross</span><strong>Lando2 · Presumptive recipient</strong></li><li><svg aria-hidden="true"><use href="#glyph-asterisk"></use></svg><span>Acoustic Excellence</span><strong>Xserve 2008 · Presumptive recipient</strong></li><li><svg aria-hidden="true"><use href="#glyph-asterisk"></use></svg><span>Missing Asset Medal</span><strong>Xeon w9-3475X · Presumptive recipient</strong></li><li><svg aria-hidden="true"><use href="#glyph-asterisk"></use></svg><span>Architectural Identity Crisis</span><strong>Mystery Dell · Presumptive recipient</strong></li></ul></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Notices · IICR</title><link rel="stylesheet" href="press.css"><script>try{let t=localStorage.getItem('iicr-theme');if(t)document.documentElement.dataset.theme=t}catch{}</script><meta name="theme-color" content="#f7f0dc"><script defer src="theme.js?v=2"></script><noscript><style>#theme-toggle,.tools{display:none}</style></noscript></head><body id="top"><a class="skip" href="#content">Skip to content</a><header><a class="brand" href="index.html"><i>✳</i> Institute for Involuntary<br>Computing Research</a><nav><a href="index.html#publications">Reports</a><a href="register.html">Register</a><a href="notices.html">Notices</a><a href="memorial.html">Memorial Affairs</a></nav><button id="theme-toggle">Appearance</button></header>
+<main id="content"><article class="bulletin"><p>Office of the registrar · December 2026</p><h1>Institutional notices</h1><h2>Expansion of the register</h2><p>Six entries have been added. One has a transmission. The mileage allowance remains unchanged.</p><h2>Correction to the number of missing computers</h2><p>The server entered under AOBI and the desktop entered under Mystery Dell are the same computer. Its location remains unknown.</p><p>Management considers the investigation successful.</p><a href="dell.html">Read the Dell inquiry →</a><h2>Revised estimate of missing memory</h2><p>The workstation previously believed to contain 256 GB of memory contains 512 GiB. The revised account also identifies four Quadro RTX 8000 graphics cards.</p><a href="xeon.html">Read the amended inventory →</a><h2>Rehabilitation order</h2><p>The 24-inch iMac has a failed hard disk. Its transfer to Memorial Affairs has been declined pending storage replacement and data preservation.</p><a href="register.html#machine-09">View the service record →</a></article><section class="awards" id="awards" aria-labelledby="awards-title">
+  <div class="award-seal"></div>
+  <div class="award-copy"><p class="section-tab">06 / Institutional citations</p><h2 id="awards-title">Management has decided some things.</h2><ul class="award-list"><li><span>The Honk Award</span><strong>Honk · Current recipient</strong></li><li><span>Lando2 Distinguished Labor Cross</span><strong>Lando2 · Presumptive recipient</strong></li><li><span>Acoustic Excellence</span><strong>Xserve 2008 · Presumptive recipient</strong></li><li><span>Missing Asset Medal</span><strong>Xeon w9-3475X · Presumptive recipient</strong></li><li><span>Architectural Identity Crisis</span><strong>Mystery Dell · Presumptive recipient</strong></li></ul></div>
 </section>
-</main><footer>
-  <svg class="ornament-rule" aria-hidden="true"><use href="#ornament-rule"></use></svg>
-  <div class="footer-links"><span>Honk Industries · IICR</span><a href="https://honk-industries.github.io/granola-deck/">Granola Deck · experimental visualization</a><a href="sources.html">Source &amp; asset manifest</a><a href="#top">Top ↑</a></div>
-  <p class="footer-creed">They were fine. They were retired. Some were never computers. <strong>Then Sein remembered them.</strong></p>
-</footer>
-</div>
-<script src="theme.js"></script>
-</body>
-</html>
+
+</main><footer><b>Honk Industries / IICR</b><a href="sources.html">Sources &amp; credits</a><a href="https://honk-industries.github.io/granola-deck/">Granola Deck ↗</a><a href="#top">Top ↑</a></footer></body></html>
