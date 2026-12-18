@@ -1,6 +1,6 @@
 (() => {
   const machines = window.IICR_MACHINES || [];
-  const motifs = ["honk", "macmini", "lando2", "wii", "pi", "apu", "xserve08", "xserve09", "imac", "craig", "aobi", "dell", "xeon"];
+  const motifs = ["honk", "macmini", "lando2", "wii", "pi", "apu", "xserve08", "xserve09", "imac", "craig", "dell", "xeon"];
   const myths = [
     "Zeus, elevated administration. Observes labor from Olympus and assigns the expensive part to somebody else.",
     "Hermes, messenger. Moves source, artifacts, and responsibility between machines.",
@@ -10,11 +10,10 @@
     "Hephaestus. Practical engineering and reliability from a discontinued forge.",
     "Atlas. Burdened enterprise infrastructure with secondary functions in residential heating and acoustic warfare.",
     "A funerary stele. Institutional service record closed; whether the remains persist is unknown.",
-    "An artifact from a previous technological civilization. Identification precedes assignment.",
+    "An artifact from a previous technological civilization. Repair and identification precede assignment.",
     "An unidentified archaeological specimen of uncertain computational significance.",
-    "An uncatalogued relic with incomplete acquisition records.",
     "The Oracle of Delphi. Processor, firmware, kernel, and userspace remain open to interpretation.",
-    "The lost Colossus of Rhodes. Monumental computational capacity, uncertain whereabouts, questionable provenance."
+    "The lost Colossus of Rhodes. Monumental computational capacity, uncertain availability, questionable provenance."
   ];
 
   const list = document.getElementById("register-list");
@@ -26,12 +25,12 @@
 
   if (!list) return;
 
-  const counts = { all: machines.length, operational: 0, awaiting: 0, missing: 0, deceased: 0 };
+  const counts = { all: machines.length, operational: 0, awaiting: 0, historical: 0, missing: 0, deceased: 0 };
   machines.forEach((m) => { if (m.status in counts) counts[m.status]++; });
   const pad = (n) => String(n).padStart(2, "0");
   document.querySelectorAll("[data-count]").forEach((node) => {
     const key = node.dataset.count;
-    const value = key === "unresolved" ? counts.awaiting + counts.missing : counts[key];
+    const value = key === "unresolved" ? counts.awaiting + counts.missing + counts.historical : key === "total" ? counts.all : counts[key];
     if (Number.isFinite(value)) node.textContent = pad(value);
   });
   buttons.forEach((button) => {
@@ -41,11 +40,11 @@
 
   list.innerHTML = machines.map((m, i) => {
     const number = String(i + 1).padStart(2, "0");
-    const motif = motifs[i] || "relic";
+    const motif = m.motif || motifs[i] || "relic";
     const statusClass = m.status;
     const configRow = m.config ? `<div><dt>Configuration</dt><dd>${m.config}</dd></div>` : "";
     const benchmarkRow = m.benchmarkEnv ? `<div><dt>Historical benchmark environment</dt><dd>${m.benchmarkEnv}</dd></div>` : "";
-    return `<details class="record" data-status="${m.status}" data-search="${`${m.name} ${m.model} ${m.cpu} ${m.spec} ${m.memory} ${m.storage} ${m.condition} ${m.os} ${m.config || ""} ${m.benchmarkEnv || ""} ${m.department} ${m.note} ${myths[i]}`.toLowerCase()}">
+    return `<details class="record" data-status="${m.status}" data-search="${`${m.name} ${m.model} ${m.cpu} ${m.spec} ${m.memory} ${m.storage} ${m.condition} ${m.os} ${m.config || ""} ${m.benchmarkEnv || ""} ${m.department} ${m.note} ${m.myth || myths[i]}`.toLowerCase()}">
       <summary>
         <span class="record-no"><span class="visually-hidden">Catalogue number </span>${number}</span>
         <svg class="record-motif" aria-hidden="true"><use href="#motif-${motif}"></use></svg>
@@ -65,7 +64,7 @@
           ${configRow}
           ${benchmarkRow}
           <div><dt>Department</dt><dd>${m.department}</dd></div>
-          <div><dt>Mythic designation</dt><dd>${myths[i]}</dd></div>
+          <div><dt>Mythic designation</dt><dd>${m.myth || myths[i]}</dd></div>
         </dl>
       </div>
     </details>`;
@@ -104,9 +103,9 @@
 
   function updateTheme() {
     const next = currentTheme() === "dark" ? "light" : "dark";
-    const label = next === "dark" ? "Negative" : "Positive";
+    const label = next === "dark" ? "Dark appearance" : "Light appearance";
     themeButton.textContent = label;
-    themeButton.setAttribute("aria-label", `${label}: switch to ${next} appearance`);
+    themeButton.setAttribute("aria-label", `Switch to ${label.toLowerCase()}`);
     meta.content = currentTheme() === "dark" ? "#171813" : "#d7e544";
   }
 
